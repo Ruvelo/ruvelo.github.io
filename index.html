@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ruvelo · open-source extensions</title>
-    <meta name="description" content="Ruvelo makes open-source extensions for Laravel, WordPress and Magento: well-made, documented, and free to use.">
+    <meta name="description" content="Ruvelo makes open-source extensions for Laravel, Filament, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft CMS and Statamic: well-made, documented, and free to use.">
     <meta property="og:title" content="Ruvelo">
     <meta property="og:description" content="Open-source extensions for Laravel, WordPress and Magento.">
     <meta property="og:image" content="https://ruvelo.github.io/assets/avatar.png">
@@ -63,33 +63,54 @@
         .section { padding-block: 2.5rem 3.5rem; }
         .section h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; margin: 0 0 .75rem; }
         .section > .intro { color: var(--text-2); max-width: 38rem; margin: 0 0 1.5rem; }
-        .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.25rem; }
-        .filters button { font: 500 .875rem var(--sans); color: var(--text-2); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; cursor: pointer; }
-        .filters button:hover { color: var(--ink); background: var(--subtle); }
-        .filters button[aria-pressed="true"] { color: var(--accent-hover); background: var(--accent-soft); border-color: transparent; }
-        .filters span { color: var(--text-3); font-weight: 400; margin-left: .3rem; }
-        .packages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+        .families ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .5rem; padding: 0; list-style: none; }
+        .families a { display: inline-flex; align-items: center; gap: .35rem; font: 500 .875rem var(--sans); color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; }
+        .families a:hover { color: var(--ink); background: var(--subtle); text-decoration: none; }
+        .families a span { color: var(--text-3); font-weight: 400; }
+        .family { padding-top: 2.25rem; scroll-margin-top: 1rem; }
+        .family h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 .3rem; }
+        .family-intro { color: var(--text-2); font-size: .9375rem; margin: 0 0 1rem; max-width: 44rem; }
+        .pkg { scroll-margin-top: 1rem; }
+        .pkg:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+        .info h4 { margin: 0; font-size: .975rem; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+        .info h4 a { color: var(--ink); }
+        .install { position: relative; margin-top: .35rem; }
+        .install pre { margin: 0; padding: .55rem 4.2rem .55rem .7rem; background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; font-size: .75rem; line-height: 1.55; color: var(--ink); overflow-x: auto; white-space: pre; }
+        .copy { position: absolute; top: .35rem; right: .35rem; font: 500 .75rem var(--sans); color: var(--text-2); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .55rem; cursor: pointer; }
+        .copy:hover { color: var(--ink); }
+        .copy[data-done] { color: var(--accent-hover); }
+        .works { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; font-size: .75rem; margin-top: .3rem; }
+        .works > span { color: var(--text-3); }
+        .works ul { display: contents; list-style: none; }
+        .works li { display: inline; }
+        .works a { display: inline-block; color: var(--accent-hover); background: var(--accent-soft); border-radius: 999px; padding: .1rem .55rem; font-weight: 500; }
+        .works a:hover { text-decoration: none; filter: brightness(.97); }
+        .next { font-weight: 400; }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .together { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 0; padding: 0; list-style: none; }
+        .together li { border: 1px solid var(--line); border-radius: 12px; padding: .9rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; }
+        .together li a { color: var(--ink); }
+        .together li > span:last-child { flex-basis: 100%; color: var(--text-2); font-size: .9rem; }
+        .next-tag { font-size: .72rem; color: var(--text-3); border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; }
+        .packages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
         .pkg { display: flex; gap: .9rem; align-items: flex-start; padding: .9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); transition: border-color .2s; }
         .pkg:hover { border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
         .pkg[hidden] { display: none; }
         .thumb { flex: none; width: 5.5rem; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: var(--subtle); }
         .thumb { position: relative; }
         .pf { position: absolute; right: 4px; bottom: 4px; width: 20px; height: 20px; border-radius: 6px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; }
-        .pf svg, .filters svg { width: 12px; height: 12px; fill: currentColor; }
-        .pf--laravel, .chip-laravel { color: #ff2d20; }
-        .pf--wordpress, .chip-wordpress { color: #21759b; }
-        .pf--magento, .chip-magento { color: #ee672f; }
-        .pf--craft, .chip-craft { color: #e5422b; }
-        .pf--statamic, .chip-statamic { color: #ff269e; }
-        .pf--symfony, .chip-symfony { color: var(--ink); }
-        .pf--prestashop, .chip-prestashop { color: #df0067; }
-        .pf--shopware, .chip-shopware { color: #189eff; }
-        .filters button { display: inline-flex; align-items: center; gap: .4rem; }
+        .pf svg { width: 12px; height: 12px; fill: currentColor; }
+        .pf--laravel { color: #ff2d20; }
+        .pf--wordpress { color: #21759b; }
+        .pf--magento { color: #ee672f; }
+        .pf--craft { color: #e5422b; }
+        .pf--statamic { color: #ff269e; }
+        .pf--symfony { color: var(--ink); }
+        .pf--prestashop { color: #df0067; }
+        .pf--shopware { color: #189eff; }
         .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
-        .thumb--soon { display: grid; place-items: center; color: var(--text-3); font-size: .75rem; }
+        .thumb--soon { display: grid; place-items: center; color: var(--text-3); font-size: .875rem; }
         .info { min-width: 0; display: flex; flex-direction: column; gap: .25rem; }
-        .info h3 { margin: 0; font-size: .975rem; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-        .info h3 a { color: var(--ink); }
         .version { font: 400 .72rem var(--mono); color: var(--accent-hover); background: var(--accent-soft); border-radius: 999px; padding: .1rem .5rem; }
         .soon { font-size: .72rem; font-weight: 400; color: var(--text-3); border: 1px solid var(--line); border-radius: 999px; padding: .05rem .5rem; }
         .info p { margin: 0; color: var(--text-2); font-size: .875rem; line-height: 1.45; }
@@ -107,199 +128,323 @@
         .foot { margin-top: 0; padding-block: 2rem 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--text-3); font-size: .9rem; }
         .foot a { color: var(--ink); }
 
-        @media (max-width: 64rem) { .packages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (max-width: 52rem) {
-            .packages { grid-template-columns: minmax(0, 1fr); }
+            .packages, .together { grid-template-columns: minmax(0, 1fr); }
             .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
         @media (max-width: 40rem) { .top nav a:not(:last-child) { display: none; } }
-        @media (max-width: 30rem) { .principles { grid-template-columns: minmax(0, 1fr); } }
+        @media (max-width: 30rem) {
+            .principles { grid-template-columns: minmax(0, 1fr); }
+            .thumb { width: 4.25rem; }
+            .pkg { gap: .7rem; padding: .8rem; }
+        }
     </style>
 </head>
 <body>
     <!-- Platform logos from Simple Icons (CC0), used to say which platform an extension is for. -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pf-laravel" viewBox="0 0 24 24"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></symbol><symbol id="pf-wordpress" viewBox="0 0 24 24"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></symbol><symbol id="pf-magento" viewBox="0 0 24 24"><path d="M12 24l-4.455-2.572v-12l2.97-1.715v12.001l1.485.902 1.485-.902V7.713l2.971 1.715v12L12 24zM22.391 6v12l-2.969 1.714V7.713L12 3.43 4.574 7.713v12.001L1.609 18V6L12 0l10.391 6z"/></symbol><symbol id="pf-craft" viewBox="0 0 24 24"><path d="M21.474 0H2.526A2.516 2.516 0 0 0 0 2.526v18.948A2.516 2.516 0 0 0 2.526 24h18.948A2.534 2.534 0 0 0 24 21.474V2.526A2.516 2.516 0 0 0 21.474 0m-9.516 14.625c.786 0 1.628-.31 2.442-1.039l1.123 1.291c-1.18.955-2.527 1.488-3.874 1.488-2.667 0-4.35-1.769-3.958-4.267.393-2.498 2.667-4.266 5.334-4.266 1.29 0 2.498.505 3.34 1.431l-1.572 1.291c-.45-.59-1.207-.982-2.05-.982-1.6 0-2.834 1.039-3.087 2.526-.224 1.488.674 2.527 2.302 2.527" fill="currentColor"/></symbol><symbol id="pf-statamic" viewBox="0 0 24 24"><path d="M19.78 21.639c1.754 0 2.398-.756 2.398-2.607v-3.62c0-1.722.837-2.704 1.641-3.17.242-.145.242-.483 0-.644-.836-.531-1.64-1.642-1.64-3.122v-3.54c0-1.996-.548-2.575-2.302-2.575H4.123c-1.754 0-2.301.58-2.301 2.575v3.556c0 1.48-.805 2.59-1.641 3.122a.377.377 0 0 0 0 .643c.804.451 1.64 1.433 1.64 3.17v3.605c0 1.85.645 2.607 2.399 2.607zm-7.82-3.299c-1.883 0-3.25-.563-4.522-1.673a.891.891 0 0 1-.29-.676.83.83 0 0 1 .193-.563l.403-.515c.193-.242.402-.354.643-.354.274 0 .531.112.805.29a5.331 5.331 0 0 0 2.993.884c.885 0 1.593-.37 1.593-1.126 0-1.963-6.533-.885-6.533-5.294 0-2.366 1.93-3.685 4.441-3.685 1.77 0 3.074.515 4.04 1.126.24.161.402.483.402.805 0 .193-.049.37-.161.53l-.29.435c-.21.29-.45.435-.756.435-.21 0-.435-.08-.676-.193a5.07 5.07 0 0 0-2.398-.564c-.95 0-1.513.515-1.513 1.046 0 2.012 6.534.918 6.534 5.198 0 2.414-1.947 3.894-4.908 3.894z" fill="currentColor"/></symbol><symbol id="pf-symfony" viewBox="0 0 24 24"><path d="M24 12c0 6.628-5.372 12-12 12S0 18.628 0 12 5.372 0 12 0s12 5.372 12 12zm-6.753-7.561c-1.22.042-2.283.715-3.075 1.644-.878 1.02-1.461 2.229-1.881 3.461-.753-.614-1.332-1.414-2.539-1.761-.966-.297-2.015-.105-2.813.514-.41.319-.71.757-.861 1.254-.36 1.176.381 2.225.719 2.6l.737.79c.15.154.519.56.339 1.138-.193.631-.951 1.037-1.732.799-.348-.106-.848-.366-.734-.73.045-.15.152-.263.21-.391.052-.11.077-.194.095-.242.141-.465-.053-1.07-.551-1.223-.465-.143-.939-.03-1.125.566-.209.68.117 1.913 1.86 2.449 2.04.628 3.765-.484 4.009-1.932.153-.907-.255-1.582-1.006-2.447l-.612-.677c-.371-.37-.497-1.002-.114-1.485.324-.409.785-.584 1.539-.379 1.103.3 1.594 1.063 2.412 1.68-.338 1.11-.56 2.223-.759 3.222l-.123.746c-.585 3.07-1.033 4.757-2.194 5.726-.234.166-.57.416-1.073.434-.266.005-.352-.176-.355-.257-.006-.184.15-.271.255-.353.154-.083.39-.224.372-.674-.016-.532-.456-.994-1.094-.973-.477.017-1.203.465-1.176 1.286.028.85.819 1.485 2.012 1.444.638-.021 2.062-.281 3.464-1.949 1.633-1.911 2.09-4.101 2.434-5.706l.383-2.116c.213.024.441.042.69.048 2.032.044 3.049-1.01 3.064-1.776.01-.464-.304-.921-.744-.91-.386.009-.718.278-.806.654-.094.428.646.813.068 1.189-.41.266-1.146.452-2.184.3l.188-1.042c.386-1.976.859-4.407 2.661-4.467.132-.007.612.006.623.323.003.105-.022.134-.147.375-.115.155-.174.345-.168.537.017.504.4.836.957.816.743-.023.955-.748.945-1.119-.032-.874-.952-1.424-2.17-1.386z" fill="currentColor"/></symbol><symbol id="pf-prestashop" viewBox="0 0 24 24"><path d="M11.558 1.034C5.174 1.034 0 6.21 0 12.592c0 1.258.201 2.47.574 3.597l.002-.007a12.415 12.415 0 01.53-1.787l.011-.03c.085-.222.179-.442.277-.66l.084-.181c.08-.171.165-.34.253-.507.036-.068.07-.136.108-.203.02-.038.044-.073.064-.11.094-.166.19-.332.29-.493l.075-.114c.125-.195.256-.386.393-.573l.035-.05c.144-.193.295-.38.451-.563l.1-.118c.155-.177.315-.35.481-.517l.099-.097a10.321 10.321 0 01.546-.503c.74-2.48 3.005-4.285 5.686-4.285 1.079 0 2.152.31 3.071.873a6.017 6.017 0 012.211 2.407l.007.015.04.074v.003l.004.002a9.925 9.925 0 011.567 1.198c.04.037.081.071.12.109.002 0 .006.005.007.006l-.002-.006-.001-.004v-.003l.042-.084c.377-2.384 1.43-4.102 2.67-4.102.934 0 1.762.975 2.276 2.476l.005.016.001.002c.145.158.287.331.424.521l.007.01.021.067-.02-.078c-1.542-4.569-5.863-7.857-10.952-7.857zM9.927 5.477C7.586 5.52 5.34 7.132 4.574 9.365l-.012.034a10.14 10.14 0 011.315-.895c2.806-1.656 6.479-1.646 9.278.016-.895-1.653-2.631-2.819-4.5-3.004a5.14 5.14 0 00-.728-.039zm9.834.5a1.36 1.36 0 00-.39.067c-1.265.562-1.719 2.073-2.031 3.303l-.016.072c.365-.62.808-1.215 1.396-1.642.835-.687 2.105-.655 2.916.053.308.326.141.008.031-.22-.342-.75-1.025-1.653-1.906-1.634zM21.67 7.98zm-9.32.335l-1.07 3.27-.002.005-.006.002-4.498 1.112h-.009l4.456 1.087c.105.11.227.205.36.28h.002c.042.024.085.045.129.065l.01.005c.041.018.083.033.126.047l.021.008c.04.013.08.023.12.032l.033.008a1.677 1.677 0 00.318.033 1.546 1.546 0 001.43-.948c.08-.186.123-.39.123-.604v-.011l-.001-.012c-.001-.054-.004-.107-.01-.16l-.001-.002a1.506 1.506 0 00-.026-.153l-.001-.004a1.511 1.511 0 00-.096-.288v-.003a1.521 1.521 0 00-.348-.49v-.003zm3.148.626c.048 1.008.036 2.046-.1 3.057-.17 2.018-1.19 3.798-1.972 5.616l-.03.08-.035.086c1.51-1.522 3.17-3.04 3.969-5.082.383-.636.118-1.342-.115-1.976-.17-.877-1.069-1.278-1.717-1.781zm6.172.572l-.588 2.688a1.764 1.764 0 00-.047.2c-.002.02-.007.04-.01.06a1.76 1.76 0 00-.016.222l-.002.031h.003c0 .628.297 1.136.663 1.137a.41.41 0 00.182-.045l.027-.015a.537.537 0 00.07-.047c.013-.01.024-.022.036-.033a.752.752 0 00.137-.168l.03-.054a1.23 1.23 0 00.052-.108l.017-.04c.02-.053.038-.108.053-.166l.002-.002.001-.003.404-.451-.407-.456v.001l-.02-.063zm-4.381.856c.69 1.716.85 3.707.091 5.43-.49 1.368-1.587 2.463-1.874 3.905.73.115 1.468.176 2.21.186 2.166.029 4.332-.42 6.284-1.365-2.04-2.869-4.121-5.755-6.711-8.156zm-4.948.977a.583.583 0 110 1.166.583.583 0 010-1.166zm9.352.37c.138 0 .249.19.249.426s-.111.426-.249.426c-.137 0-.248-.19-.248-.426 0-.235.11-.426.248-.426zm-4.044.184c-.016.112-.033.209-.05.29l-.006.023c-.01.05-.022.094-.033.128-.48 1.417-1.275 2.52-2.36 3.697-.147.16-.301.32-.459.484a58.883 58.883 0 01-1.196 1.205c-.112.11-.259.261-.425.436-.103.287-.22.61-.318.95-.044-.016-.086-.031-.131-.049-2.108-.815-3.519-1.904-3.519-1.904s1.086 1.414 2.915 2.74c.177.129.351.24.522.339-.075 1.194.452 2.34 2.83 2.682a4.81 4.81 0 001.228.008l-.01-.029a.062.062 0 00-.004-.01s-.167-.133-.379-.377a3.842 3.842 0 01-.584-.897 3.382 3.382 0 01-.266-.862 3.176 3.176 0 01-.006-.972c.017-.12.04-.241.072-.366.093-.374.255-.772.507-1.192l.002-.003.241-.404c1.103-1.86 1.797-3.275 1.506-5.441a8.943 8.943 0 00-.078-.476zm4.668.576zm.013.203l.003.036v.01c0 .013-.003.025-.003.038 0-.014.003-.028.003-.043 0-.014-.002-.026-.003-.04zm-.012.275v.001l-.002.01-.002.014.004-.025zm1.353 5.928c-2.553 1.138-5.44 1.44-8.192 1.007-.14 1.108.384 2.218 1.214 2.93l.012.01c2.703-.433 4.975-2.168 6.966-3.946z" fill="currentColor"/></symbol><symbol id="pf-shopware" viewBox="0 0 24 24"><path d="M23.9477 10.8913a.1735.1735 0 00-.061-.1178c-2.5032-2.078-4.5288-2.9261-6.9905-2.9261-1.3127 0-2.32.2638-2.9916.7827-.5822.4492-.8896 1.0772-.8896 1.812 0 2.0605 2.5184 3.0003 5.4358 4.0883 1.5023.5604 3.057 1.1404 4.483 1.9319a.1626.1626 0 00.0828.0218.187.187 0 00.0589-.011c.0458-.0174.085-.0523.1025-.1002.545-1.3955.822-2.8673.822-4.374a13.082 13.082 0 00-.0523-1.1076zm-4.81 10.4791c-1.0423-.785-2.5795-1.3824-4.2061-2.0125-1.9362-.7501-4.132-1.6027-5.7803-2.913-1.8665-1.4871-2.7757-3.3623-2.7757-5.7324 0-2.1281.883-3.9466 2.5533-5.2614 1.873-1.474 4.7119-2.2546 8.2071-2.2546.966 0 1.8883.0589 2.743.1766a.1696.1696 0 00.1788-.098.17.17 0 00-.0414-.2007C17.814 1.0924 14.9664.0022 12.001.0022c-3.2052 0-6.2186 1.2472-8.4862 3.5148C1.2494 5.7825 0 8.796 0 11.999c0 3.2051 1.2472 6.2185 3.5149 8.484 2.2654 2.2654 5.2788 3.5148 8.4862 3.5148 2.5903 0 5.0564-.8133 7.1344-2.3505a.1714.1714 0 00.0697-.1374.1735.1735 0 00-.0676-.1395Z" fill="currentColor"/></symbol></svg>
     <header class="wrap top">
-        <div class="brand"><a href="./" aria-label="Ruvelo home"><img class="logo-light" src="assets/logo.svg" alt="Ruvelo"><img class="logo-dark" src="assets/logo-white.svg" alt="Ruvelo" style="display:none"></a><span class="tagline">Open-source extensions for Laravel, WordPress, Magento, PrestaShop, Shopware, Craft, Statamic and Symfony, by Valtry</span></div>
-        <nav aria-label="Main"><a href="#packages">Extensions</a><a href="#how">How we build</a><a href="https://github.com/Ruvelo">GitHub</a></nav>
+        <div class="brand"><a href="./" aria-label="Ruvelo home"><img class="logo-light" src="assets/logo.svg" alt="Ruvelo"><img class="logo-dark" src="assets/logo-white.svg" alt="Ruvelo" style="display:none"></a><span class="tagline">Open-source extensions for Laravel, Filament, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft and Statamic, by Valtry</span></div>
+        <nav aria-label="Main"><a href="#packages">Extensions</a><a href="#together">Better together</a><a href="#how">How we build</a><a href="https://github.com/Ruvelo">GitHub</a></nav>
     </header>
 
     <main>
+        <h1 class="sr">Ruvelo: open-source extensions for Laravel, WordPress and more</h1>
 
-        <section class="wrap section" id="packages">
-            <h2>Extensions</h2>
-            <p class="intro">Free and open source, most with a live demo. Laravel, WordPress, Magento, PrestaShop, Shopware, Craft CMS, Statamic and Symfony.</p>
-            <div class="filters" role="toolbar" aria-label="Filter by platform" hidden></div>
-            <div class="packages">
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-wiki/" aria-label="Laravel Wiki live demo"><img src="assets/thumbs/laravel-wiki.webp" width="352" height="220" alt="A wiki page" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+        <section class="wrap section" id="packages" aria-labelledby="packages-title">
+            <h2 id="packages-title">Extensions</h2>
+            <p class="intro">22 free, open-source packages for Laravel, Filament, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft CMS and Statamic. Each installs in one command, and the Laravel ones work better together.</p>
+            <nav class="families" aria-label="Families"><ul><li><a href="#laravel">Laravel tools <span>7</span></a></li><li><a href="#filament">Filament <span>2</span></a></li><li><a href="#security">Security alerts <span>8</span></a></li><li><a href="#wordpress">WordPress plugins <span>5</span></a></li><li><a href="#together">Better together</a></li></ul></nav>
+            <section class="family" id="laravel" aria-labelledby="laravel-title">
+                <h3 id="laravel-title">Laravel tools</h3>
+                <p class="family-intro">Drop-in features for your Laravel app: they use your database and your users, and need no build step.</p>
+                <div class="packages">
+                <article class="pkg" id="pkg-laravel-wiki" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-wiki/" aria-label="Laravel Wiki: demo" tabindex="-1"><img src="assets/thumbs/laravel-wiki.webp" width="352" height="220" alt="A wiki page" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-wiki">Laravel Wiki</a> <span class="version" data-repo="laravel-wiki">v1.2.0</span></h3>
-                        <p>A wiki for your team, with page history and AI-agent access.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-wiki/">Demo</a><a href="https://github.com/Ruvelo/laravel-wiki#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-wiki">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-wiki">Laravel Wiki</a> <span class="version" data-repo="laravel-wiki">v1.2.0</span></h4>
+                        <p>A drop-in wiki for your Laravel app: Markdown pages, [[links]] between them, and the full history of every change.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Wiki"><code>composer require ruvelo/laravel-wiki
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-wiki
+php artisan migrate" aria-label="Copy the install command for Laravel Wiki">Copy</button></div>
+                        <div class="works"><span id="works-laravel-wiki">Works with</span><ul aria-labelledby="works-laravel-wiki"><li><a href="#pkg-laravel-help-center" title="Help centre categories can include public wiki pages, in the next release">Help Center<span class="next"> · next release</span></a></li><li><a href="#pkg-filament-wiki" title="Edit the wiki from your Filament panel">Filament Wiki</a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-wiki/">Demo</a><a href="https://github.com/Ruvelo/laravel-wiki#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-wiki">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-wiki">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-inbox/" aria-label="Laravel Inbox live demo"><img src="assets/thumbs/laravel-inbox.webp" width="352" height="220" alt="A notification bell" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                <article class="pkg" id="pkg-laravel-help-center" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-help-center/" aria-label="Laravel Help Center: demo" tabindex="-1"><img src="assets/thumbs/laravel-help-center.webp" width="352" height="220" alt="A help centre home page" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-inbox">Laravel Inbox</a> <span class="version" data-repo="laravel-inbox">v1.1.0</span></h3>
-                        <p>A notification bell, inbox and preferences for your users.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-inbox/">Demo</a><a href="https://github.com/Ruvelo/laravel-inbox#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-inbox">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-help-center">Laravel Help Center</a> <span class="version" data-repo="laravel-help-center">v1.1.0</span></h4>
+                        <p>A public help center for your Laravel app: FAQ and knowledge base articles, instant search and “Was this article helpful?”.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Help Center"><code>composer require ruvelo/laravel-help-center
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-help-center
+php artisan migrate" aria-label="Copy the install command for Laravel Help Center">Copy</button></div>
+                        <div class="works"><span id="works-laravel-help-center">Works with</span><ul aria-labelledby="works-laravel-help-center"><li><a href="#pkg-laravel-wiki" title="Include public wiki pages in help centre categories, in the next release">Wiki<span class="next"> · next release</span></a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-help-center/">Demo</a><a href="https://github.com/Ruvelo/laravel-help-center#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-help-center">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-help-center">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-comments/" aria-label="Laravel Comments live demo"><img src="assets/thumbs/laravel-comments.webp" width="352" height="220" alt="A comment thread" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                <article class="pkg" id="pkg-laravel-feedback" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-feedback/" aria-label="Laravel Feedback: demo" tabindex="-1"><img src="assets/thumbs/laravel-feedback.webp" width="352" height="220" alt="A feedback board with votes" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-comments">Laravel Comments</a> <span class="version" data-repo="laravel-comments">v1.1.0</span></h3>
-                        <p>Threaded comments with reactions and moderation, on any model.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-comments/">Demo</a><a href="https://github.com/Ruvelo/laravel-comments#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-comments">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-feedback">Laravel Feedback</a> <span class="version" data-repo="laravel-feedback">v1.0.0</span></h4>
+                        <p>A feedback board, public roadmap and changelog that mount into any Laravel app. When it ships, voters are told.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Feedback"><code>composer require ruvelo/laravel-feedback
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-feedback
+php artisan migrate" aria-label="Copy the install command for Laravel Feedback">Copy</button></div>
+                        <div class="works"><span id="works-laravel-feedback">Works with</span><ul aria-labelledby="works-laravel-feedback"><li><a href="#pkg-laravel-inbox" title="Status changes and “Shipped” land in voters’ inbox">Inbox</a></li><li><a href="#pkg-laravel-comments" title="Request threads use Laravel Comments when it’s installed">Comments</a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-feedback/">Demo</a><a href="https://github.com/Ruvelo/laravel-feedback#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-feedback">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-feedback">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-help-center/" aria-label="Laravel Help Center live demo"><img src="assets/thumbs/laravel-help-center.webp" width="352" height="220" alt="A help centre home page" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                <article class="pkg" id="pkg-laravel-inbox" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-inbox/" aria-label="Laravel Inbox: demo" tabindex="-1"><img src="assets/thumbs/laravel-inbox.webp" width="352" height="220" alt="A notification bell" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-help-center">Laravel Help Center</a> <span class="version" data-repo="laravel-help-center">v1.1.0</span></h3>
-                        <p>A searchable help centre for your customers.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-help-center/">Demo</a><a href="https://github.com/Ruvelo/laravel-help-center#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-help-center">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-inbox">Laravel Inbox</a> <span class="version" data-repo="laravel-inbox">v1.1.0</span></h4>
+                        <p>The in-app notification inbox Laravel never shipped: a bell, an inbox page and per-type preferences, on the notifications you already send.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Inbox"><code>composer require ruvelo/laravel-inbox
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-inbox
+php artisan migrate" aria-label="Copy the install command for Laravel Inbox">Copy</button></div>
+                        <div class="works"><span id="works-laravel-inbox">Works with</span><ul aria-labelledby="works-laravel-inbox"><li><a href="#pkg-laravel-comments" title="Replies and @mentions show up in the inbox">Comments</a></li><li><a href="#pkg-laravel-feedback" title="Voters hear when a request ships">Feedback</a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-inbox/">Demo</a><a href="https://github.com/Ruvelo/laravel-inbox#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-inbox">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-inbox">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-feedback/" aria-label="Laravel Feedback live demo"><img src="assets/thumbs/laravel-feedback.webp" width="352" height="220" alt="A feedback board with votes" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                <article class="pkg" id="pkg-laravel-comments" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-comments/" aria-label="Laravel Comments: demo" tabindex="-1"><img src="assets/thumbs/laravel-comments.webp" width="352" height="220" alt="A comment thread" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-feedback">Laravel Feedback</a> <span class="version" data-repo="laravel-feedback">v1.0.0</span></h3>
-                        <p>A feedback board, public roadmap and changelog. Voters hear when it ships.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-feedback/">Demo</a><a href="https://github.com/Ruvelo/laravel-feedback#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-feedback">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-comments">Laravel Comments</a> <span class="version" data-repo="laravel-comments">v1.1.0</span></h4>
+                        <p>Free, polished comments for any Eloquent model: threaded replies, Markdown, reactions, @mentions and moderation.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Comments"><code>composer require ruvelo/laravel-comments
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-comments
+php artisan migrate" aria-label="Copy the install command for Laravel Comments">Copy</button></div>
+                        <div class="works"><span id="works-laravel-comments">Works with</span><ul aria-labelledby="works-laravel-comments"><li><a href="#pkg-laravel-inbox" title="Replies and @mentions show up in the inbox">Inbox</a></li><li><a href="#pkg-laravel-feedback" title="Powers the threads on feedback requests">Feedback</a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-comments/">Demo</a><a href="https://github.com/Ruvelo/laravel-comments#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-comments">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-comments">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-device/" aria-label="Laravel Device live demo"><img src="assets/thumbs/laravel-device.webp" width="352" height="220" alt="A table of detected devices, browsers and bots" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                <article class="pkg" id="pkg-laravel-translations" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-translations/" aria-label="Laravel Translations: demo" tabindex="-1"><img src="assets/thumbs/laravel-translations.webp" width="352" height="220" alt="A translation editor with a placeholder warning" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-device">Laravel Device</a> <span class="version" data-repo="laravel-device">v1.0.0</span></h3>
-                        <p>Device, browser and bot detection, AI crawlers included. Replaces jenssegers/agent.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-device/">Demo</a><a href="https://github.com/Ruvelo/laravel-device#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-device">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-translations">Laravel Translations</a> <span class="version" data-repo="laravel-translations">v1.1.2</span></h4>
+                        <p>A translation manager for your Laravel app: see what’s missing, fill it in a fast editor, or fix strings right on the page.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Translations"><code>composer require ruvelo/laravel-translations
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-translations
+php artisan migrate" aria-label="Copy the install command for Laravel Translations">Copy</button></div>
+                        
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-translations/">Demo</a><a href="https://github.com/Ruvelo/laravel-translations#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-translations">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-translations">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-security-alerts/" aria-label="Laravel Security Alerts live demo"><img src="assets/thumbs/laravel-security-alerts.webp" width="352" height="220" alt="A vulnerability report with an exploited Livewire flaw first" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                <article class="pkg" id="pkg-laravel-device" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-device/" aria-label="Laravel Device: demo" tabindex="-1"><img src="assets/thumbs/laravel-device.webp" width="352" height="220" alt="A table of detected devices, browsers and bots" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-security-alerts">Laravel Security Alerts</a> <span class="version" data-repo="laravel-security-alerts">v1.0.0</span></h3>
-                        <p>Know the day a package you run becomes vulnerable, and first when it&rsquo;s exploited.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-security-alerts/">Demo</a><a href="https://github.com/Ruvelo/laravel-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-security-alerts">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-device">Laravel Device</a> <span class="version" data-repo="laravel-device">v1.0.0</span></h4>
+                        <p>Know who’s on the other end: devices, browsers, operating systems and bots, AI crawlers included. Replaces jenssegers/agent.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Device"><code>composer require ruvelo/laravel-device</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-device" aria-label="Copy the install command for Laravel Device">Copy</button></div>
+                        
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-device/">Demo</a><a href="https://github.com/Ruvelo/laravel-device#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-device">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-device">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/filament-security-alerts/" aria-label="Filament Security Alerts"><img src="assets/thumbs/filament-security-alerts.webp" width="352" height="220" alt="Security findings in a Filament panel" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                </div>
+            </section>
+            <section class="family" id="filament" aria-labelledby="filament-title">
+                <h3 id="filament-title">Filament</h3>
+                <p class="family-intro">The Laravel packages, inside your Filament admin panel.</p>
+                <div class="packages">
+                <article class="pkg" id="pkg-filament-wiki" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/filament-wiki/" aria-label="Filament Wiki: demo" tabindex="-1"><img src="assets/thumbs/filament-wiki.webp" width="352" height="220" alt="The wiki editor inside a Filament panel" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/filament-security-alerts">Filament Security Alerts</a> <span class="version" data-repo="filament-security-alerts">v1.0.0</span></h3>
-                        <p>Laravel Security Alerts in your Filament panel, with a dashboard widget.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/filament-security-alerts/">Demo</a><a href="https://github.com/Ruvelo/filament-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/filament-security-alerts">GitHub</a></div>
-                    </div>
-                </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/filament-wiki/" aria-label="Filament Wiki demo"><img src="assets/thumbs/filament-wiki.webp" width="352" height="220" alt="The wiki editor inside a Filament panel" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/filament-wiki">Filament Wiki</a> <span class="version" data-repo="filament-wiki">v1.0.0</span></h3>
-                        <p>Laravel Wiki inside your Filament admin panel: editor, history and a recent-changes widget.</p>
+                        <h4><a href="https://github.com/Ruvelo/filament-wiki">Filament Wiki</a> <span class="version" data-repo="filament-wiki">v1.0.0</span></h4>
+                        <p>Your Laravel Wiki, inside your Filament admin panel: a live-preview editor, history and restores, with no tables of its own.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Filament Wiki"><code>composer require ruvelo/filament-wiki
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/filament-wiki
+php artisan migrate" aria-label="Copy the install command for Filament Wiki">Copy</button></div>
+                        <div class="works"><span id="works-filament-wiki">Works with</span><ul aria-labelledby="works-filament-wiki"><li><a href="#pkg-laravel-wiki" title="Built on Laravel Wiki: same pages, same history">Laravel Wiki</a></li></ul></div>
                         <div class="links"><a href="https://ruvelo.github.io/filament-wiki/">Demo</a><a href="https://github.com/Ruvelo/filament-wiki#readme">Docs</a><a href="https://github.com/Ruvelo/filament-wiki">GitHub</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-translations/" aria-label="Laravel Translations live demo"><img src="assets/thumbs/laravel-translations.webp" width="352" height="220" alt="A translation editor with a placeholder warning" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                <article class="pkg" id="pkg-filament-security-alerts" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/filament-security-alerts/" aria-label="Filament Security Alerts: demo" tabindex="-1"><img src="assets/thumbs/filament-security-alerts.webp" width="352" height="220" alt="Security findings in a Filament panel" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/laravel-translations">Laravel Translations</a> <span class="version" data-repo="laravel-translations">v1.0.0</span></h3>
-                        <p>Manage and edit your app’s translations in the browser, right on the page.</p>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-translations/">Demo</a><a href="https://github.com/Ruvelo/laravel-translations#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-translations">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/filament-security-alerts">Filament Security Alerts</a> <span class="version" data-repo="filament-security-alerts">v1.1.0</span></h4>
+                        <p>Your Laravel Security Alerts, inside your Filament admin panel, exploited flaws at the top and a dashboard widget.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Filament Security Alerts"><code>composer require ruvelo/filament-security-alerts
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/filament-security-alerts
+php artisan migrate" aria-label="Copy the install command for Filament Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-filament-security-alerts">Works with</span><ul aria-labelledby="works-filament-security-alerts"><li><a href="#pkg-laravel-security-alerts" title="Built on Laravel Security Alerts">Laravel Security Alerts</a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/filament-security-alerts/">Demo</a><a href="https://github.com/Ruvelo/filament-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/filament-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/filament-security-alerts">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="wordpress">
-                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-feedback/main/blueprint.json" aria-label="Try Ruvelo Feedback in WordPress Playground"><img src="assets/thumbs/wp-feedback.webp" width="352" height="220" alt="A feedback board in a WordPress theme" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                </div>
+            </section>
+            <section class="family" id="security" aria-labelledby="security-title">
+                <h3 id="security-title">Security alerts</h3>
+                <p class="family-intro">Know the day something you run becomes vulnerable, and first when it’s exploited. One for each framework, on a shared core.</p>
+                <div class="packages">
+                <article class="pkg" id="pkg-laravel-security-alerts" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-security-alerts/" aria-label="Laravel Security Alerts: demo" tabindex="-1"><img src="assets/thumbs/laravel-security-alerts.webp" width="352" height="220" alt="A vulnerability report with an exploited Livewire flaw first" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/wp-feedback">Ruvelo Feedback</a> <span class="version" data-repo="wp-feedback">v1.0.0</span></h3>
-                        <p>A feedback board, public roadmap and changelog for WordPress. No upsells.</p>
-                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-feedback/main/blueprint.json">Try it live</a><a href="https://github.com/Ruvelo/wp-feedback#readme">Docs</a><a href="https://github.com/Ruvelo/wp-feedback">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-security-alerts">Laravel Security Alerts</a> <span class="version" data-repo="laravel-security-alerts">v2.0.0</span></h4>
+                        <p>Know when a dependency turns dangerous: a daily check of the Composer and npm versions your app runs, exploited flaws first.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Security Alerts"><code>composer require ruvelo/laravel-security-alerts
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-security-alerts
+php artisan migrate" aria-label="Copy the install command for Laravel Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-laravel-security-alerts">Works with</span><ul aria-labelledby="works-laravel-security-alerts"><li><a href="#pkg-filament-security-alerts" title="Show the alerts in your Filament panel">Filament</a></li><li><a href="#pkg-statamic-security-alerts" title="Show the alerts in the Statamic Control Panel">Statamic</a></li><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-security-alerts/">Demo</a><a href="https://github.com/Ruvelo/laravel-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-security-alerts">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="wordpress">
-                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-inbox/main/blueprint.json" aria-label="Try Ruvelo Inbox in WordPress Playground"><img src="assets/thumbs/wp-inbox.webp" width="352" height="220" alt="The notification bell open in the WordPress admin" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                <article class="pkg" id="pkg-symfony-security-alerts" data-platform="symfony">
+                    <a class="thumb" href="https://github.com/Ruvelo/symfony-security-alerts#readme" aria-label="Symfony Security Alerts" tabindex="-1"><img src="assets/thumbs/symfony-security-alerts.webp" width="352" height="220" alt="The security-alerts:check command in a terminal" loading="lazy"><span class="pf pf--symfony" title="For Symfony"><svg role="img" aria-label="Symfony"><use href="#pf-symfony"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/wp-inbox">Ruvelo Inbox</a> <span class="version" data-repo="wp-inbox">v1.0.0</span></h3>
-                        <p>A notification bell and inbox for WordPress, with per-person preferences. No upsells.</p>
-                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-inbox/main/blueprint.json">Try it live</a><a href="https://github.com/Ruvelo/wp-inbox#readme">Docs</a><a href="https://github.com/Ruvelo/wp-inbox">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/symfony-security-alerts">Symfony Security Alerts</a> <span class="version" data-repo="symfony-security-alerts">v1.1.0</span></h4>
+                        <p>Know when a dependency turns dangerous: a bundle that checks the Composer and npm versions your app runs every day, exploited flaws first.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Symfony Security Alerts"><code>composer require ruvelo/security-alerts-bundle</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/security-alerts-bundle" aria-label="Copy the install command for Symfony Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-symfony-security-alerts">Works with</span><ul aria-labelledby="works-symfony-security-alerts"><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/symfony-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/symfony-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/security-alerts-bundle">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="wordpress">
-                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-comment-subscriptions/main/blueprint.json" aria-label="Try Ruvelo Comment Subscriptions in WordPress Playground"><img src="assets/thumbs/wp-comment-subscriptions.webp" width="352" height="220" alt="The comment form with follow-up options" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                <article class="pkg" id="pkg-magento2-security-alerts" data-platform="magento">
+                    <a class="thumb" href="https://github.com/Ruvelo/magento2-security-alerts#readme" aria-label="Magento 2 Security Alerts" tabindex="-1"><img src="assets/thumbs/magento2-security-alerts.webp" width="352" height="220" alt="Security alerts in the Magento admin" loading="lazy"><span class="pf pf--magento" title="For Magento"><svg role="img" aria-label="Magento"><use href="#pf-magento"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/wp-comment-subscriptions">Ruvelo Comment Subscriptions</a> <span class="version" data-repo="wp-comment-subscriptions">v1.0.0</span></h3>
-                        <p>Readers follow a post's comments by email, with double opt-in and one-click unsubscribe. No upsells.</p>
-                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-comment-subscriptions/main/blueprint.json">Try it live</a><a href="https://github.com/Ruvelo/wp-comment-subscriptions#readme">Docs</a><a href="https://github.com/Ruvelo/wp-comment-subscriptions">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/magento2-security-alerts">Magento 2 Security Alerts</a> <span class="version" data-repo="magento2-security-alerts">v1.1.0</span></h4>
+                        <p>Know before they do: alerts in the Magento admin and by email when your Magento version or an extension has a known vulnerability. Mage-OS too.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Magento 2 Security Alerts"><code>composer require ruvelo/magento2-security-alerts
+bin/magento module:enable Ruvelo_SecurityAlerts
+bin/magento setup:upgrade</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/magento2-security-alerts
+bin/magento module:enable Ruvelo_SecurityAlerts
+bin/magento setup:upgrade" aria-label="Copy the install command for Magento 2 Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-magento2-security-alerts">Works with</span><ul aria-labelledby="works-magento2-security-alerts"><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/magento2-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/magento2-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/magento2-security-alerts">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="wordpress">
-                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-editorial/main/blueprint.json" aria-label="Try Ruvelo Editorial in WordPress Playground"><img src="assets/thumbs/wp-editorial.webp" width="352" height="220" alt="The editorial review queue in the WordPress admin" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                <article class="pkg" id="pkg-prestashop-security-alerts" data-platform="prestashop">
+                    <a class="thumb" href="https://github.com/Ruvelo/prestashop-security-alerts#readme" aria-label="PrestaShop Security Alerts" tabindex="-1"><img src="assets/thumbs/prestashop-security-alerts.webp" width="352" height="220" alt="Security alerts in the PrestaShop back office" loading="lazy"><span class="pf pf--prestashop" title="For PrestaShop"><svg role="img" aria-label="PrestaShop"><use href="#pf-prestashop"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/wp-editorial">Ruvelo Editorial</a> <span class="version" data-repo="wp-editorial">v1.0.0</span></h3>
-                        <p>An editorial workflow for WordPress: statuses, reviewers, due dates and notes. No upsells.</p>
-                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-editorial/main/blueprint.json">Try it live</a><a href="https://github.com/Ruvelo/wp-editorial#readme">Docs</a><a href="https://github.com/Ruvelo/wp-editorial">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/prestashop-security-alerts">PrestaShop Security Alerts</a> <span class="version" data-repo="prestashop-security-alerts">v1.1.0</span></h4>
+                        <p>Know before they do: alerts in the PrestaShop back office and by email when PrestaShop or a module has a known vulnerability.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install PrestaShop Security Alerts"><code>unzip ruvelo_securityalerts-1.1.0.zip -d modules/
+bin/console prestashop:module install ruvelo_securityalerts</code></pre><button type="button" class="copy" hidden data-copy="unzip ruvelo_securityalerts-1.1.0.zip -d modules/
+bin/console prestashop:module install ruvelo_securityalerts" aria-label="Copy the install command for PrestaShop Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-prestashop-security-alerts">Works with</span><ul aria-labelledby="works-prestashop-security-alerts"><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/prestashop-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/prestashop-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/prestashop-security-alerts">Packagist</a><a href="https://github.com/Ruvelo/prestashop-security-alerts/releases/latest">Download</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="wordpress">
-                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-help-center/main/blueprint.json" aria-label="Try Ruvelo Help Center in WordPress Playground"><img src="assets/thumbs/wp-help-center.webp" width="352" height="220" alt="A help centre home page in a WordPress theme" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                <article class="pkg" id="pkg-shopware-security-alerts" data-platform="shopware">
+                    <a class="thumb" href="https://github.com/Ruvelo/shopware-security-alerts#readme" aria-label="Shopware Security Alerts" tabindex="-1"><img src="assets/thumbs/shopware-security-alerts.webp" width="352" height="220" alt="Security alerts in the Shopware administration" loading="lazy"><span class="pf pf--shopware" title="For Shopware"><svg role="img" aria-label="Shopware"><use href="#pf-shopware"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/wp-help-center">Ruvelo Help Center</a> <span class="version" data-repo="wp-help-center">v1.0.0</span></h3>
-                        <p>An AI-ready help centre for WordPress: docs, search, Markdown and llms.txt.</p>
-                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-help-center/main/blueprint.json">Try it live</a><a href="https://github.com/Ruvelo/wp-help-center#readme">Docs</a><a href="https://github.com/Ruvelo/wp-help-center">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/shopware-security-alerts">Shopware Security Alerts</a> <span class="version" data-repo="shopware-security-alerts">v1.1.0</span></h4>
+                        <p>Know before they do: alerts in the Shopware administration and by email when Shopware or a plugin has a known vulnerability.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Shopware Security Alerts"><code>composer require ruvelo/shopware-security-alerts
+bin/console plugin:refresh
+bin/console plugin:install --activate RuveloSecurityAlerts</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/shopware-security-alerts
+bin/console plugin:refresh
+bin/console plugin:install --activate RuveloSecurityAlerts" aria-label="Copy the install command for Shopware Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-shopware-security-alerts">Works with</span><ul aria-labelledby="works-shopware-security-alerts"><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/shopware-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/shopware-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/shopware-security-alerts">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="magento">
-                    <a class="thumb" href="https://github.com/Ruvelo/magento2-security-alerts#readme" aria-label="Magento 2 Security Alerts"><img src="assets/thumbs/magento2-security-alerts.webp" width="352" height="220" alt="Security alerts in the Magento admin" loading="lazy"><span class="pf pf--magento" title="For Magento"><svg role="img" aria-label="Magento"><use href="#pf-magento"/></svg></span></a>
+                <article class="pkg" id="pkg-craft-security-alerts" data-platform="craft">
+                    <a class="thumb" href="https://github.com/Ruvelo/craft-security-alerts#readme" aria-label="Craft Security Alerts" tabindex="-1"><img src="assets/thumbs/craft-security-alerts.webp" width="352" height="220" alt="The Security alerts utility in Craft" loading="lazy"><span class="pf pf--craft" title="For Craft CMS"><svg role="img" aria-label="Craft CMS"><use href="#pf-craft"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/magento2-security-alerts">Magento 2 Security Alerts</a> <span class="version" data-repo="magento2-security-alerts">v1.0.0</span></h3>
-                        <p>Know the day your store or an extension becomes vulnerable. Mage-OS too.</p>
-                        <div class="links"><a href="https://github.com/Ruvelo/magento2-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/magento2-security-alerts">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/craft-security-alerts">Craft Security Alerts</a> <span class="version" data-repo="craft-security-alerts">v1.1.0</span></h4>
+                        <p>Know before they do: alerts in the Craft control panel and by email when Craft or a plugin has a known vulnerability.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Craft Security Alerts"><code>composer require ruvelo/craft-security-alerts
+php craft plugin/install security-alerts</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/craft-security-alerts
+php craft plugin/install security-alerts" aria-label="Copy the install command for Craft Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-craft-security-alerts">Works with</span><ul aria-labelledby="works-craft-security-alerts"><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/craft-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/craft-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/craft-security-alerts">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="prestashop">
-                    <a class="thumb" href="https://github.com/Ruvelo/prestashop-security-alerts#readme" aria-label="PrestaShop Security Alerts"><img src="assets/thumbs/prestashop-security-alerts.webp" width="352" height="220" alt="Security alerts in the PrestaShop back office" loading="lazy"><span class="pf pf--prestashop" title="For PrestaShop"><svg role="img" aria-label="PrestaShop"><use href="#pf-prestashop"/></svg></span></a>
+                <article class="pkg" id="pkg-statamic-security-alerts" data-platform="statamic">
+                    <a class="thumb" href="https://github.com/Ruvelo/statamic-security-alerts#readme" aria-label="Statamic Security Alerts" tabindex="-1"><img src="assets/thumbs/statamic-security-alerts.webp" width="352" height="220" alt="Security alerts in the Statamic control panel" loading="lazy"><span class="pf pf--statamic" title="For Statamic"><svg role="img" aria-label="Statamic"><use href="#pf-statamic"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/prestashop-security-alerts">PrestaShop Security Alerts</a> <span class="version" data-repo="prestashop-security-alerts">v1.0.0</span></h3>
-                        <p>Alerts for PrestaShop 8 and 9, its modules and Friends of Presta advisories.</p>
-                        <div class="links"><a href="https://github.com/Ruvelo/prestashop-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/prestashop-security-alerts">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/statamic-security-alerts">Statamic Security Alerts</a> <span class="version" data-repo="statamic-security-alerts">v1.1.0</span></h4>
+                        <p>See which of your installed packages are vulnerable, from the Statamic Control Panel, with a dashboard widget.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Statamic Security Alerts"><code>composer require ruvelo/statamic-security-alerts
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/statamic-security-alerts
+php artisan migrate" aria-label="Copy the install command for Statamic Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-statamic-security-alerts">Works with</span><ul aria-labelledby="works-statamic-security-alerts"><li><a href="#pkg-laravel-security-alerts" title="Built on Laravel Security Alerts">Laravel Security Alerts</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/statamic-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/statamic-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/statamic-security-alerts">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="shopware">
-                    <a class="thumb" href="https://github.com/Ruvelo/shopware-security-alerts#readme" aria-label="Shopware Security Alerts"><img src="assets/thumbs/shopware-security-alerts.webp" width="352" height="220" alt="Security alerts in the Shopware administration" loading="lazy"><span class="pf pf--shopware" title="For Shopware"><svg role="img" aria-label="Shopware"><use href="#pf-shopware"/></svg></span></a>
+                <article class="pkg" id="pkg-security-advisories" data-platform="php">
+                    <span class="thumb thumb--soon" aria-hidden="true"><code>{ }</code></span>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/shopware-security-alerts">Shopware Security Alerts</a> <span class="version" data-repo="shopware-security-alerts">v1.0.0</span></h3>
-                        <p>Know the day Shopware 6 or a plugin becomes vulnerable, exploited flaws first.</p>
-                        <div class="links"><a href="https://github.com/Ruvelo/shopware-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/shopware-security-alerts">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/security-advisories">Security Advisories</a> <span class="version" data-repo="security-advisories">v1.1.0</span></h4>
+                        <p>The core behind every Ruvelo security alerts package: reads lockfiles, asks Packagist and OSV what’s vulnerable, and marks what CISA says is exploited.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Security Advisories"><code>composer require ruvelo/security-advisories</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/security-advisories" aria-label="Copy the install command for Security Advisories">Copy</button></div>
+                        <div class="works"><span id="works-security-advisories">Works with</span><ul aria-labelledby="works-security-advisories"><li><a href="#pkg-laravel-security-alerts" title="Powers the alerts for Laravel, Symfony, Magento, PrestaShop, Shopware and Craft">Every security alerts package</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/security-advisories#readme">Docs</a><a href="https://github.com/Ruvelo/security-advisories">GitHub</a><a href="https://packagist.org/packages/ruvelo/security-advisories">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="craft">
-                    <a class="thumb" href="https://github.com/Ruvelo/craft-security-alerts#readme" aria-label="Craft Security Alerts"><img src="assets/thumbs/craft-security-alerts.webp" width="352" height="220" alt="The Security alerts utility in Craft" loading="lazy"><span class="pf pf--craft" title="For Craft CMS"><svg role="img" aria-label="Craft CMS"><use href="#pf-craft"/></svg></span></a>
+                </div>
+            </section>
+            <section class="family" id="wordpress" aria-labelledby="wordpress-title">
+                <h3 id="wordpress-title">WordPress plugins</h3>
+                <p class="family-intro">Free plugins with no upsells and no tracking. Try each one in WordPress Playground.</p>
+                <div class="packages">
+                <article class="pkg" id="pkg-wp-feedback" data-platform="wordpress">
+                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-feedback/main/blueprint.json" aria-label="Ruvelo Feedback: try in playground" tabindex="-1"><img src="assets/thumbs/wp-feedback.webp" width="352" height="220" alt="A feedback board in a WordPress theme" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/craft-security-alerts">Craft Security Alerts</a> <span class="version" data-repo="craft-security-alerts">v1.0.0</span></h3>
-                        <p>Know the day Craft or a plugin becomes vulnerable, exploited flaws first.</p>
-                        <div class="links"><a href="https://github.com/Ruvelo/craft-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/craft-security-alerts">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/wp-feedback">Ruvelo Feedback</a> <span class="version" data-repo="wp-feedback">v1.0.0</span></h4>
+                        <p>A free feedback board, public roadmap and changelog for WordPress. When it ships, everyone who asked is told. No upsells.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Ruvelo Feedback"><code>wp plugin install https://github.com/Ruvelo/wp-feedback/releases/latest/download/ruvelo-feedback.zip --activate</code></pre><button type="button" class="copy" hidden data-copy="wp plugin install https://github.com/Ruvelo/wp-feedback/releases/latest/download/ruvelo-feedback.zip --activate" aria-label="Copy the install command for Ruvelo Feedback">Copy</button></div>
+                        <div class="works"><span id="works-wp-feedback">Works with</span><ul aria-labelledby="works-wp-feedback"><li><a href="#pkg-wp-inbox" title="Notifications land in Ruvelo Inbox when it’s active">Ruvelo Inbox</a></li></ul></div>
+                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-feedback/main/blueprint.json">Try in Playground</a><a href="https://github.com/Ruvelo/wp-feedback#readme">Docs</a><a href="https://github.com/Ruvelo/wp-feedback">GitHub</a><a href="https://github.com/Ruvelo/wp-feedback/releases/latest/download/ruvelo-feedback.zip">Download .zip</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="statamic">
-                    <a class="thumb" href="https://github.com/Ruvelo/statamic-security-alerts#readme" aria-label="Statamic Security Alerts"><img src="assets/thumbs/statamic-security-alerts.webp" width="352" height="220" alt="Security alerts in the Statamic control panel" loading="lazy"><span class="pf pf--statamic" title="For Statamic"><svg role="img" aria-label="Statamic"><use href="#pf-statamic"/></svg></span></a>
+                <article class="pkg" id="pkg-wp-inbox" data-platform="wordpress">
+                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-inbox/main/blueprint.json" aria-label="Ruvelo Inbox: try in playground" tabindex="-1"><img src="assets/thumbs/wp-inbox.webp" width="352" height="220" alt="The notification bell open in the WordPress admin" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/statamic-security-alerts">Statamic Security Alerts</a> <span class="version" data-repo="statamic-security-alerts">v1.0.0</span></h3>
-                        <p>Vulnerability alerts in the Statamic control panel, with a dashboard widget.</p>
-                        <div class="links"><a href="https://github.com/Ruvelo/statamic-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/statamic-security-alerts">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/wp-inbox">Ruvelo Inbox</a> <span class="version" data-repo="wp-inbox">v1.0.0</span></h4>
+                        <p>The notification centre WordPress never shipped: a bell, an inbox and per-person preferences, with an API other plugins send to.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Ruvelo Inbox"><code>wp plugin install https://github.com/Ruvelo/wp-inbox/releases/latest/download/ruvelo-inbox.zip --activate</code></pre><button type="button" class="copy" hidden data-copy="wp plugin install https://github.com/Ruvelo/wp-inbox/releases/latest/download/ruvelo-inbox.zip --activate" aria-label="Copy the install command for Ruvelo Inbox">Copy</button></div>
+                        <div class="works"><span id="works-wp-inbox">Works with</span><ul aria-labelledby="works-wp-inbox"><li><a href="#pkg-wp-feedback" title="Planned, started and shipped requests">Feedback</a></li><li><a href="#pkg-wp-editorial" title="Review requests and decisions">Editorial</a></li><li><a href="#pkg-wp-comment-subscriptions" title="Replies to signed-in subscribers">Comment Subscriptions</a></li></ul></div>
+                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-inbox/main/blueprint.json">Try in Playground</a><a href="https://github.com/Ruvelo/wp-inbox#readme">Docs</a><a href="https://github.com/Ruvelo/wp-inbox">GitHub</a><a href="https://github.com/Ruvelo/wp-inbox/releases/latest/download/ruvelo-inbox.zip">Download .zip</a></div>
                     </div>
                 </article>
-                <article class="pkg" data-platform="symfony">
-                    <a class="thumb" href="https://github.com/Ruvelo/symfony-security-alerts#readme" aria-label="Symfony Security Alerts"><img src="assets/thumbs/symfony-security-alerts.webp" width="352" height="220" alt="The security-alerts:check command in a terminal" loading="lazy"><span class="pf pf--symfony" title="For Symfony"><svg role="img" aria-label="Symfony"><use href="#pf-symfony"/></svg></span></a>
+                <article class="pkg" id="pkg-wp-help-center" data-platform="wordpress">
+                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-help-center/main/blueprint.json" aria-label="Ruvelo Help Center: try in playground" tabindex="-1"><img src="assets/thumbs/wp-help-center.webp" width="352" height="220" alt="A help centre home page in a WordPress theme" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
                     <div class="info">
-                        <h3><a href="https://github.com/Ruvelo/symfony-security-alerts">Symfony Security Alerts</a> <span class="version" data-repo="symfony-security-alerts">v1.0.0</span></h3>
-                        <p>A bundle that alerts you the day a package you run becomes vulnerable, exploited flaws first.</p>
-                        <div class="links"><a href="https://github.com/Ruvelo/symfony-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/symfony-security-alerts">GitHub</a></div>
+                        <h4><a href="https://github.com/Ruvelo/wp-help-center">Ruvelo Help Center</a> <span class="version" data-repo="wp-help-center">v1.0.0</span></h4>
+                        <p>A free help center for WordPress, ready for AI agents: articles in categories, instant search, “Was this helpful?” and llms.txt.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Ruvelo Help Center"><code>wp plugin install https://github.com/Ruvelo/wp-help-center/releases/latest/download/ruvelo-help-center.zip --activate</code></pre><button type="button" class="copy" hidden data-copy="wp plugin install https://github.com/Ruvelo/wp-help-center/releases/latest/download/ruvelo-help-center.zip --activate" aria-label="Copy the install command for Ruvelo Help Center">Copy</button></div>
+                        
+                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-help-center/main/blueprint.json">Try in Playground</a><a href="https://github.com/Ruvelo/wp-help-center#readme">Docs</a><a href="https://github.com/Ruvelo/wp-help-center">GitHub</a><a href="https://github.com/Ruvelo/wp-help-center/releases/latest/download/ruvelo-help-center.zip">Download .zip</a></div>
                     </div>
                 </article>
-            </div>
+                <article class="pkg" id="pkg-wp-editorial" data-platform="wordpress">
+                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-editorial/main/blueprint.json" aria-label="Ruvelo Editorial: try in playground" tabindex="-1"><img src="assets/thumbs/wp-editorial.webp" width="352" height="220" alt="The editorial review queue in the WordPress admin" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/wp-editorial">Ruvelo Editorial</a> <span class="version" data-repo="wp-editorial">v1.0.0</span></h4>
+                        <p>Review and approval for WordPress, built on core Notes: assigned reviewers, a review queue and optional publishing gates.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Ruvelo Editorial"><code>wp plugin install https://github.com/Ruvelo/wp-editorial/releases/latest/download/ruvelo-editorial.zip --activate</code></pre><button type="button" class="copy" hidden data-copy="wp plugin install https://github.com/Ruvelo/wp-editorial/releases/latest/download/ruvelo-editorial.zip --activate" aria-label="Copy the install command for Ruvelo Editorial">Copy</button></div>
+                        <div class="works"><span id="works-wp-editorial">Works with</span><ul aria-labelledby="works-wp-editorial"><li><a href="#pkg-wp-inbox" title="Notifications land in Ruvelo Inbox when it’s active">Ruvelo Inbox</a></li></ul></div>
+                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-editorial/main/blueprint.json">Try in Playground</a><a href="https://github.com/Ruvelo/wp-editorial#readme">Docs</a><a href="https://github.com/Ruvelo/wp-editorial">GitHub</a><a href="https://github.com/Ruvelo/wp-editorial/releases/latest/download/ruvelo-editorial.zip">Download .zip</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-wp-comment-subscriptions" data-platform="wordpress">
+                    <a class="thumb" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-comment-subscriptions/main/blueprint.json" aria-label="Ruvelo Comment Subscriptions: try in playground" tabindex="-1"><img src="assets/thumbs/wp-comment-subscriptions.webp" width="352" height="220" alt="The comment form with follow-up options" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/wp-comment-subscriptions">Ruvelo Comment Subscriptions</a> <span class="version" data-repo="wp-comment-subscriptions">v1.0.0</span></h4>
+                        <p>Close the loop on every comment: readers get an email when someone replies, with double opt-in and one-click unsubscribe.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Ruvelo Comment Subscriptions"><code>wp plugin install https://github.com/Ruvelo/wp-comment-subscriptions/releases/latest/download/ruvelo-comment-subscriptions.zip --activate</code></pre><button type="button" class="copy" hidden data-copy="wp plugin install https://github.com/Ruvelo/wp-comment-subscriptions/releases/latest/download/ruvelo-comment-subscriptions.zip --activate" aria-label="Copy the install command for Ruvelo Comment Subscriptions">Copy</button></div>
+                        <div class="works"><span id="works-wp-comment-subscriptions">Works with</span><ul aria-labelledby="works-wp-comment-subscriptions"><li><a href="#pkg-wp-inbox" title="Notifications land in Ruvelo Inbox when it’s active">Ruvelo Inbox</a></li></ul></div>
+                        <div class="links"><a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Ruvelo/wp-comment-subscriptions/main/blueprint.json">Try in Playground</a><a href="https://github.com/Ruvelo/wp-comment-subscriptions#readme">Docs</a><a href="https://github.com/Ruvelo/wp-comment-subscriptions">GitHub</a><a href="https://github.com/Ruvelo/wp-comment-subscriptions/releases/latest/download/ruvelo-comment-subscriptions.zip">Download .zip</a></div>
+                    </div>
+                </article>
+                </div>
+            </section>
+        </section>
+
+        <section class="wrap section" id="together" aria-labelledby="together-title">
+            <h2 id="together-title">Better together</h2>
+            <p class="intro">Every package stands on its own. Install two that know each other and they connect, with nothing to wire up.</p>
+            <ul class="together">
+                    <li><a href="#pkg-laravel-help-center"><b>Help Center ↔ Wiki</b></a> <span class="next-tag">Next release</span><span>Help centre categories can include public wiki pages: searchable, rated with “Was this helpful?” and linked back to the wiki.</span></li>
+                    <li><a href="#pkg-laravel-feedback"><b>Feedback → Inbox</b></a> <span class="next-tag">Preferences and drafts: next release</span><span>Voters see “Shipped” and every status change in their inbox, and can switch them off there. Shipping a request drafts its changelog entry for you.</span></li>
+                    <li><a href="#pkg-laravel-comments"><b>Comments → Inbox</b></a><span>Replies and @mentions show up in the inbox with no setup.</span></li>
+                    <li><a href="#pkg-laravel-comments"><b>Comments → Feedback</b></a><span>Feedback requests use Laravel Comments threads when it’s installed: reactions, mentions and moderation.</span></li>
+                    <li><a href="#pkg-filament-wiki"><b>Wiki and Security Alerts → Filament</b></a><span>Filament Wiki and Filament Security Alerts bring the Laravel packages into your admin panel.</span></li>
+                    <li><a href="#pkg-wp-inbox"><b>WordPress → Ruvelo Inbox</b></a><span>Ruvelo Feedback, Editorial and Comment Subscriptions deliver to Ruvelo Inbox when it’s active.</span></li>
+                    <li><a href="#pkg-security-advisories"><b>Security Advisories → every alerts package</b></a><span>One shared core reads the lockfiles and the advisories, so a fix lands for every framework at once.</span></li>
+            </ul>
         </section>
 
         <div class="band" id="how">
@@ -318,42 +463,29 @@
     </main>
 
     <div class="foot-band"><footer class="wrap foot">
-        <span>Built by <a href="https://valtry.co.uk/?utm_source=ruvelo&utm_medium=website&amp;utm_campaign=homepage">Valtry</a>, the website security scanner. Every extension is free and open source.</span>
+        <span>Built by <a href="https://valtry.co.uk/?utm_source=ruvelo&amp;utm_medium=website&amp;utm_campaign=homepage">Valtry</a>, the website security scanner. Every extension is free and open source.</span>
         <span><a href="https://github.com/Ruvelo/.github/blob/main/BRAND.md">House style</a> &nbsp; <a href="https://github.com/Ruvelo">GitHub</a></span>
     </footer></div>
 
+    <p id="copied" class="sr" aria-live="polite"></p>
     <script>
-        // Copy buttons
+        // Copy buttons: only where the clipboard works.
+        const said = document.getElementById('copied');
         for (const button of document.querySelectorAll('[data-copy]')) {
+            button.hidden = !navigator.clipboard;
             button.addEventListener('click', async () => {
-                await navigator.clipboard.writeText(button.dataset.copy);
+                try { await navigator.clipboard.writeText(button.dataset.copy); } catch (error) { return; }
+                said.textContent = 'Copied: ' + button.dataset.copy;
                 button.textContent = 'Copied';
                 button.dataset.done = '';
                 setTimeout(() => { button.textContent = 'Copy'; delete button.dataset.done; }, 1600);
             });
         }
-        // Platform filter, built from the cards on the page: a platform gets a
-        // chip as soon as it has an extension, and #laravel-style links work.
-        const NAMES = { laravel: 'Laravel', wordpress: 'WordPress', magento: 'Magento', craft: 'Craft CMS', statamic: 'Statamic', symfony: 'Symfony', prestashop: 'PrestaShop', shopware: 'Shopware' };
-        const cards = [...document.querySelectorAll('.pkg[data-platform]')];
-        const counts = cards.reduce((all, card) => ({ ...all, [card.dataset.platform]: (all[card.dataset.platform] || 0) + 1 }), {});
-        const filters = document.querySelector('.filters');
-        const show = (platform) => {
-            cards.forEach((card) => { card.hidden = platform !== 'all' && card.dataset.platform !== platform; });
-            filters.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.platform === platform)));
-        };
-        for (const [platform, count] of [['all', cards.length], ...Object.entries(counts)]) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.dataset.platform = platform;
-            const logo = platform === 'all' ? '' : `<svg class="chip-${platform}" aria-hidden="true"><use href="#pf-${platform}"/></svg>`;
-            button.innerHTML = `${logo}${platform === 'all' ? 'All' : (NAMES[platform] || platform)}<span>${count}</span>`;
-            button.addEventListener('click', () => { show(platform); history.replaceState(null, '', platform === 'all' ? '#packages' : `#${platform}`); });
-            filters.append(button);
-        }
-        filters.hidden = false;
-        const fromHash = location.hash.slice(1);
-        show(counts[fromHash] ? fromHash : 'all');
+        // Old links filtered by platform (#magento, #symfony…): the alerts are
+        // grouped under Security alerts now.
+        const OLD = { magento: 'security', craft: 'security', statamic: 'security', symfony: 'security', prestashop: 'security', shopware: 'security' };
+        const old = OLD[location.hash.slice(1)];
+        if (old) document.getElementById(old)?.scrollIntoView();
 
         // Latest release from GitHub, so the badges stay current; the
         // versions written in the HTML are the fallback.
