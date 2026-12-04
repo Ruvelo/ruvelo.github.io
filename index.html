@@ -46,12 +46,14 @@
         .wrap { width: min(72rem, 100% - 32px); margin-inline: auto; }
 
         /* Header */
-        .top { display: flex; align-items: center; justify-content: space-between; padding-block: 1.4rem; }
+        .top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.4rem; }
         .top img { height: 34px; display: block; }
         .brand { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
-        .tagline { color: var(--text-3); font-size: .9rem; padding-left: 1.1rem; border-left: 1px solid var(--line); }
-        @media (max-width: 52rem) { .tagline { display: none; } }
-        .top nav { display: flex; gap: 1.5rem; font-size: .9375rem; }
+        .tagline { min-width: 0; max-width: 34rem; color: var(--text-3); font-size: .875rem; line-height: 1.45; padding-left: 1.1rem; border-left: 1px solid var(--line); }
+        @media (max-width: 72rem) { .tagline { display: none; } }
+        .brand > a { flex: none; }
+        .top nav { display: flex; flex: none; gap: 1.5rem; font-size: .9375rem; }
+        .top nav a { white-space: nowrap; }
         .top nav a { color: var(--text-2); }
         .top nav a:hover { color: var(--ink); text-decoration: none; }
 
@@ -132,7 +134,7 @@
             .packages, .together { grid-template-columns: minmax(0, 1fr); }
             .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
-        @media (max-width: 40rem) { .top nav a:not(:last-child) { display: none; } }
+        @media (max-width: 40rem) { .top nav { gap: 1.1rem; } .top nav a[href="#together"], .top nav a[href="#how"] { display: none; } }
         @media (max-width: 30rem) {
             .principles { grid-template-columns: minmax(0, 1fr); }
             .thumb { width: 4.25rem; }
@@ -153,8 +155,8 @@
 
         <section class="wrap section" id="packages" aria-labelledby="packages-title">
             <h2 id="packages-title">Extensions</h2>
-            <p class="intro">22 free, open-source packages for Laravel, Filament, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft CMS and Statamic. Each installs in one command, and the Laravel ones work better together.</p>
-            <nav class="families" aria-label="Families"><ul><li><a href="#laravel">Laravel tools <span>7</span></a></li><li><a href="#filament">Filament <span>2</span></a></li><li><a href="#security">Security alerts <span>8</span></a></li><li><a href="#wordpress">WordPress plugins <span>5</span></a></li><li><a href="#together">Better together</a></li></ul></nav>
+            <p class="intro">27 free, open-source packages for Laravel, Filament, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft CMS and Statamic. Each installs in one command, and the Laravel ones work better together.</p>
+            <nav class="families" aria-label="Families"><ul><li><a href="#laravel">Laravel tools <span>11</span></a></li><li><a href="#filament">Filament <span>2</span></a></li><li><a href="#security">Security alerts <span>9</span></a></li><li><a href="#wordpress">WordPress plugins <span>5</span></a></li><li><a href="#together">Better together</a></li></ul></nav>
             <section class="family" id="laravel" aria-labelledby="laravel-title">
                 <h3 id="laravel-title">Laravel tools</h3>
                 <p class="family-intro">Drop-in features for your Laravel app: they use your database and your users, and need no build step.</p>
@@ -241,6 +243,50 @@ php artisan migrate" aria-label="Copy the install command for Laravel Translatio
                         <div class="links"><a href="https://ruvelo.github.io/laravel-device/">Demo</a><a href="https://github.com/Ruvelo/laravel-device#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-device">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-device">Packagist</a></div>
                     </div>
                 </article>
+                <article class="pkg" id="pkg-laravel-consent" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-consent#readme" aria-label="Laravel Consent" tabindex="-1"><img src="assets/thumbs/laravel-consent.webp" width="352" height="220" alt="A cookie banner with Accept all, Reject all and Choose" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-consent">Laravel Consent</a> <span class="version" data-repo="laravel-consent">v1.0.0</span></h4>
+                        <p>A simple cookie banner that drives Google Consent Mode v2: accept, reject or choose, stored in a first-party cookie. Two Blade tags.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Consent"><code>composer require ruvelo/laravel-consent</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-consent" aria-label="Copy the install command for Laravel Consent">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-consent#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-consent">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-consent">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-unsubscribe" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-unsubscribe#readme" aria-label="Laravel Unsubscribe" tabindex="-1"><img src="assets/thumbs/laravel-unsubscribe.webp" width="352" height="220" alt="An email preferences page with a switch per topic" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-unsubscribe">Laravel Unsubscribe</a> <span class="version" data-repo="laravel-unsubscribe">v1.0.0</span></h4>
+                        <p>One-click unsubscribe (RFC 8058) and an email preferences page, as Gmail and Yahoo require of bulk senders. One trait per Mailable.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Unsubscribe"><code>composer require ruvelo/laravel-unsubscribe
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-unsubscribe
+php artisan migrate" aria-label="Copy the install command for Laravel Unsubscribe">Copy</button></div>
+                        <div class="works"><span id="works-laravel-unsubscribe">Works with</span><ul aria-labelledby="works-laravel-unsubscribe"><li><a href="#pkg-laravel-inbox" title="Inbox digests get one-click unsubscribe; one notification can respect both">Inbox</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-unsubscribe#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-unsubscribe">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-unsubscribe">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-status-page" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-status-page#readme" aria-label="Laravel Status Page" tabindex="-1"><img src="assets/thumbs/laravel-status-page.webp" width="352" height="220" alt="A status page with an ongoing incident and its updates" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-status-page">Laravel Status Page</a> <span class="version" data-repo="laravel-status-page">v1.0.0</span></h4>
+                        <p>A public status page: components, incidents with updates, planned maintenance, 90 days of history, feeds and a footer badge.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Status Page"><code>composer require ruvelo/laravel-status-page
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-status-page
+php artisan migrate" aria-label="Copy the install command for Laravel Status Page">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-status-page#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-status-page">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-status-page">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-social-cards" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-social-cards#readme" aria-label="Laravel Social Cards" tabindex="-1"><img src="assets/thumbs/laravel-social-cards.webp" width="352" height="220" alt="A generated 1200×630 share image" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-social-cards">Laravel Social Cards</a> <span class="version" data-repo="laravel-social-cards">v1.0.0</span></h4>
+                        <p>Share images for your pages: one Blade tag adds the Open Graph and X card tags, and the 1200×630 PNG is drawn in PHP. No headless browser.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Social Cards"><code>composer require ruvelo/laravel-social-cards</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-social-cards" aria-label="Copy the install command for Laravel Social Cards">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-social-cards#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-social-cards">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-social-cards">Packagist</a></div>
+                    </div>
+                </article>
                 </div>
             </section>
             <section class="family" id="filament" aria-labelledby="filament-title">
@@ -275,7 +321,7 @@ php artisan migrate" aria-label="Copy the install command for Filament Security 
             </section>
             <section class="family" id="security" aria-labelledby="security-title">
                 <h3 id="security-title">Security alerts</h3>
-                <p class="family-intro">Know the day something you run becomes vulnerable, and first when it’s exploited. One for each framework, on a shared core.</p>
+                <p class="family-intro">Know the day something you run becomes vulnerable, and first when it’s exploited. One for each framework, on a shared core (WordPress reads Wordfence Intelligence).</p>
                 <div class="packages">
                 <article class="pkg" id="pkg-laravel-security-alerts" data-platform="laravel">
                     <a class="thumb" href="https://ruvelo.github.io/laravel-security-alerts/" aria-label="Laravel Security Alerts: demo" tabindex="-1"><img src="assets/thumbs/laravel-security-alerts.webp" width="352" height="220" alt="A vulnerability report with an exploited Livewire flaw first" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
@@ -363,6 +409,16 @@ php artisan migrate" aria-label="Copy the install command for Statamic Security 
                         <div class="links"><a href="https://github.com/Ruvelo/statamic-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/statamic-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/statamic-security-alerts">Packagist</a></div>
                     </div>
                 </article>
+                <article class="pkg" id="pkg-wp-security-alerts" data-platform="wordpress">
+                    <a class="thumb" href="https://github.com/Ruvelo/wp-security-alerts#readme" aria-label="Ruvelo Security Alerts" tabindex="-1"><img src="assets/thumbs/wp-security-alerts.webp" width="352" height="220" alt="The Security alerts screen, an exploited plugin flaw first" loading="lazy"><span class="pf pf--wordpress" title="For WordPress"><svg role="img" aria-label="WordPress"><use href="#pf-wordpress"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/wp-security-alerts">Ruvelo Security Alerts</a> <span class="version" data-repo="wp-security-alerts">v1.0.0</span></h4>
+                        <p>Know when WordPress, a plugin or a theme on your site turns dangerous: daily checks against Wordfence Intelligence, exploited flaws first.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Ruvelo Security Alerts"><code>wp plugin install https://github.com/Ruvelo/wp-security-alerts/releases/latest/download/ruvelo-security-alerts.zip --activate</code></pre><button type="button" class="copy" hidden data-copy="wp plugin install https://github.com/Ruvelo/wp-security-alerts/releases/latest/download/ruvelo-security-alerts.zip --activate" aria-label="Copy the install command for Ruvelo Security Alerts">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/wp-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/wp-security-alerts">GitHub</a><a href="https://github.com/Ruvelo/wp-security-alerts/releases/latest/download/ruvelo-security-alerts.zip">Download .zip</a></div>
+                    </div>
+                </article>
                 <article class="pkg" id="pkg-security-advisories" data-platform="php">
                     <span class="thumb thumb--soon" aria-hidden="true"><code>{ }</code></span>
                     <div class="info">
@@ -443,6 +499,7 @@ php artisan migrate" aria-label="Copy the install command for Statamic Security 
                     <li><a href="#pkg-laravel-comments"><b>Comments → Feedback</b></a><span>Feedback requests use Laravel Comments threads when it’s installed: reactions, mentions and moderation.</span></li>
                     <li><a href="#pkg-filament-wiki"><b>Wiki and Security Alerts → Filament</b></a><span>Filament Wiki and Filament Security Alerts bring the Laravel packages into your admin panel.</span></li>
                     <li><a href="#pkg-wp-inbox"><b>WordPress → Ruvelo Inbox</b></a><span>Ruvelo Feedback, Editorial and Comment Subscriptions deliver to Ruvelo Inbox when it’s active.</span></li>
+                    <li><a href="#pkg-laravel-unsubscribe"><b>Inbox → Unsubscribe</b></a><span>Inbox digests get one-click unsubscribe, and one notification can respect both the inbox’s preferences and email topics.</span></li>
                     <li><a href="#pkg-security-advisories"><b>Security Advisories → every alerts package</b></a><span>One shared core reads the lockfiles and the advisories, so a fix lands for every framework at once.</span></li>
             </ul>
         </section>
