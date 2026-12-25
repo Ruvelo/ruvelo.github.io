@@ -1,3 +1,5 @@
+@font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
     --bg: #ffffff; --subtle: #f8f8fc; --muted: #f0f0f7; --line: #e4e4ef;
     --ink: #16162a; --text-2: #4b4b63; --text-3: #74748b;
@@ -135,10 +137,28 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     .pkg { gap: .7rem; padding: .8rem; }
 }
 
-/* The homepage's way to the other platforms */
-.elsewhere { margin-top: 2.5rem; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: 14px; background: var(--subtle); display: grid; gap: .9rem; }
-.elsewhere h3 { margin: 0 0 .2rem; font-size: 1.1rem; font-weight: 600; letter-spacing: -.02em; }
-.elsewhere p { margin: 0; color: var(--text-2); font-size: .9375rem; }
-.elsewhere .platforms ul { margin: 0; }
-.elsewhere .button { justify-self: start; }
+/* Homepage: the hero, the four flagships, the way to other platforms */
+.hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(1.5rem, 4vw, 2.5rem); }
+.eyebrow { margin: 0 0 1rem; font: 500 .8125rem var(--sans); letter-spacing: .02em; color: var(--accent-hover); }
+.hero h1 { margin: 0; max-width: 15ch; font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+.lede { margin: 1.25rem 0 0; max-width: 40rem; color: var(--text-2); font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.55; text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+.button--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.featured { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.pkg--feature { flex-direction: column; gap: .85rem; padding: .75rem .75rem 1rem; }
+.pkg--feature .thumb { width: 100%; border-radius: 9px; }
+.pkg--feature .pf { width: 24px; height: 24px; right: 6px; bottom: 6px; }
+.pkg--feature .pf svg { width: 14px; height: 14px; }
+.pkg--feature .info { padding-inline: .25rem; gap: .35rem; flex: 1; width: 100%; }
+.pkg--feature .info h4 { font-size: 1.05rem; }
+.pkg--feature .info > p { flex: 1; }
+.pkg--feature .works, .pkg--feature .install { display: none; }
+.pkg--feature .links { margin-top: .4rem; }
+.family:first-of-type { padding-top: 3rem; }
+.elsewhere { margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--text-3); font-size: .9375rem; max-width: 52rem; }
+.elsewhere a { white-space: nowrap; }
+.elsewhere a::after { content: " →"; }
 .top nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+@media (max-width: 64rem) { .featured { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .featured { grid-template-columns: minmax(0, 1fr); } }
