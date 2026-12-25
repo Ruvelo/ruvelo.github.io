@@ -6,15 +6,11 @@ Two static pages with the brand assets in `assets/`, copied from [Ruvelo/.github
 
 ## The catalogue
 
-**Laravel comes first.** The homepage (`index.html`) holds the Laravel and Filament packages, plus Security Advisories, the PHP core under every alerts package, in order of Packagist downloads over the last month:
-
-- **Most used** (`#popular`): the packages people install (40+ downloads a month when the page was last ordered: Device, Inbox, Security Advisories, Wiki, Comments, Errors, Laravel Security Alerts);
-- **More for Laravel** (`#more`): the rest, still by downloads, ties in their old order;
-- then a **Not on Laravel?** panel linking to the other page.
+**Laravel comes first.** The homepage (`index.html`) is for Laravel: a hero, then the four flagships as large cards with their screenshots (Errors, Device, Inbox, Security Alerts; no install command, no badges), then the other Laravel and Filament packages in three families: **Features for your app** (`#laravel`), **In Filament** (`#filament`) and **Developer tools** (`#laravel-dev`, with Security Advisories, the PHP core under every alerts package). Within a family, cards go in order of Packagist downloads, without saying so. A quiet line under the catalogue, and the footer, lead to the other platforms.
 
 **Other platforms** (`platforms/index.html`) holds the rest: **Security alerts** (`#security`, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft CMS, Statamic) and **WordPress plugins** (`#wordpress`), with a by-platform row. Old homepage links (`#wordpress`, `#security`, `#magento`, `#pkg-wp-…`) are sent there by the homepage's script.
 
-Re-order the homepage when downloads shift (`https://packagist.org/packages/ruvelo/<repo>.json`, `downloads.monthly`). Download counts are deliberately not shown. Keep the counts in the intros and the platform chips in step with the cards.
+Re-order a family when downloads shift (`https://packagist.org/packages/ruvelo/<repo>.json`, `downloads.monthly`). Download counts are deliberately not shown. Keep the counts in the intros and the platform chips in step with the cards.
 
 Each card links from `#pkg-<repo>` and holds:
 
