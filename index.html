@@ -25,7 +25,7 @@
             <div class="hero-text">
                 <p class="eyebrow">Free and open source</p>
                 <h1 id="hero-title">Software that’s well made, light, and looked after.</h1>
-                <p class="lede">Error tracking, device detection, a notifications inbox, security alerts and more: each one does its job properly, installs in one command, and stays out of your way.</p>
+                <p class="lede">Device detection, QR codes, error tracking, a notifications inbox and more: each one does its job properly, installs in one command, and stays out of your way.</p>
             </div>
             <div class="cta"><a class="button button--primary" href="#packages">Browse the packages</a><a class="button" href="https://github.com/Ruvelo">Ruvelo on GitHub</a></div>
         </section>
@@ -33,6 +33,26 @@
         <section class="wrap section" id="packages" aria-labelledby="packages-title">
             <h2 id="packages-title" class="sr">Packages</h2>
             <div class="featured">
+                <article class="pkg pkg--feature" id="pkg-laravel-device" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-device/" aria-label="Laravel Device: demo" tabindex="-1"><img src="assets/thumbs/laravel-device.webp" width="352" height="220" alt="A table of detected devices, browsers and bots"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-device">Laravel Device</a> <span class="version" data-repo="laravel-device">v1.3.0</span></h4>
+                        <p>Know who’s on the other end: devices, browsers, operating systems and bots, AI crawlers included. Replaces jenssegers/agent.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Device"><code>composer require ruvelo/laravel-device</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-device" aria-label="Copy the install command for Laravel Device">Copy</button></div>
+                        
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-device/">Demo</a><a href="https://github.com/Ruvelo/laravel-device#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-device">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-device">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg pkg--feature" id="pkg-laravel-qrcode" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-qrcode#readme" aria-label="Laravel QR Code" tabindex="-1"><img src="assets/thumbs/laravel-qrcode.webp" width="352" height="220" alt="A QR code and the line of PHP that made it"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-qrcode">Laravel QR Code</a> <span class="version" data-repo="laravel-qrcode">v1.0.0</span></h4>
+                        <p>QR codes in one line, PNG without Imagick, on bacon-qr-code 3 so it installs next to Fortify and Jetstream. Replaces simplesoftwareio/simple-qrcode.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel QR Code"><code>composer require ruvelo/laravel-qrcode</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-qrcode" aria-label="Copy the install command for Laravel QR Code">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-qrcode#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-qrcode">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-qrcode">Packagist</a></div>
+                    </div>
+                </article>
                 <article class="pkg pkg--feature" id="pkg-laravel-errors" data-platform="laravel">
                     <a class="thumb" href="https://ruvelo.github.io/laravel-errors/" aria-label="Laravel Errors: demo" tabindex="-1"><img src="assets/thumbs/laravel-errors.webp" width="352" height="220" alt="A list of grouped errors with their counts and trends, one marked back again"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
@@ -43,16 +63,6 @@ php artisan migrate</code></pre><button type="button" class="copy" hidden data-c
 php artisan migrate" aria-label="Copy the install command for Laravel Errors">Copy</button></div>
                         <div class="works"><span id="works-laravel-errors">Works with</span><ul aria-labelledby="works-laravel-errors"><li><a href="#pkg-laravel-inbox" title="Alerts for new and returning errors land in the inbox">Inbox</a></li></ul></div>
                         <div class="links"><a href="https://ruvelo.github.io/laravel-errors/">Demo</a><a href="https://github.com/Ruvelo/laravel-errors#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-errors">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-errors">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg pkg--feature" id="pkg-laravel-device" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-device/" aria-label="Laravel Device: demo" tabindex="-1"><img src="assets/thumbs/laravel-device.webp" width="352" height="220" alt="A table of detected devices, browsers and bots"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-device">Laravel Device</a> <span class="version" data-repo="laravel-device">v1.3.0</span></h4>
-                        <p>Know who’s on the other end: devices, browsers, operating systems and bots, AI crawlers included. Replaces jenssegers/agent.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Device"><code>composer require ruvelo/laravel-device</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-device" aria-label="Copy the install command for Laravel Device">Copy</button></div>
-                        
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-device/">Demo</a><a href="https://github.com/Ruvelo/laravel-device#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-device">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-device">Packagist</a></div>
                     </div>
                 </article>
                 <article class="pkg pkg--feature" id="pkg-laravel-inbox" data-platform="laravel">
@@ -68,22 +78,76 @@ php artisan migrate" aria-label="Copy the install command for Laravel Inbox">Cop
                         <div class="links"><a href="https://ruvelo.github.io/laravel-inbox/">Demo</a><a href="https://github.com/Ruvelo/laravel-inbox#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-inbox">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-inbox">Packagist</a></div>
                     </div>
                 </article>
-                <article class="pkg pkg--feature" id="pkg-laravel-security-alerts" data-platform="laravel">
-                    <a class="thumb" href="https://ruvelo.github.io/laravel-security-alerts/" aria-label="Laravel Security Alerts: demo" tabindex="-1"><img src="assets/thumbs/laravel-security-alerts.webp" width="352" height="220" alt="A vulnerability report with an exploited Livewire flaw first"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+            </div>
+            <section class="family" id="laravel-dev" aria-labelledby="laravel-dev-title">
+                <h3 id="laravel-dev-title">Drop-in successors</h3>
+                <p class="family-intro">For packages that stopped before Laravel 13: the same API and config, so you swap the package and nothing else changes.</p>
+                <div class="packages">
+                <article class="pkg" id="pkg-laravel-dump-server" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-dump-server#readme" aria-label="Laravel Dump Server" tabindex="-1"><img src="assets/thumbs/laravel-dump-server.webp" width="352" height="220" alt="A terminal showing a dump with the request and line it came from" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
                     <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-security-alerts">Laravel Security Alerts</a> <span class="version" data-repo="laravel-security-alerts">v2.2.0</span></h4>
-                        <p>Know when a dependency turns dangerous: a daily check of the Composer and npm versions your app runs, exploited flaws first.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Security Alerts"><code>composer require ruvelo/laravel-security-alerts
-php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-security-alerts
-php artisan migrate" aria-label="Copy the install command for Laravel Security Alerts">Copy</button></div>
-                        <div class="works"><span id="works-laravel-security-alerts">Works with</span><ul aria-labelledby="works-laravel-security-alerts"><li><a href="#pkg-filament-security-alerts" title="Show the alerts in your Filament panel">Filament</a></li><li><a href="platforms/#pkg-statamic-security-alerts" title="Show the alerts in the Statamic Control Panel">Statamic</a></li><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
-                        <div class="links"><a href="https://ruvelo.github.io/laravel-security-alerts/">Demo</a><a href="https://github.com/Ruvelo/laravel-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-security-alerts">Packagist</a></div>
+                        <h4><a href="https://github.com/Ruvelo/laravel-dump-server">Laravel Dump Server</a> <span class="version" data-repo="laravel-dump-server">v1.0.0</span></h4>
+                        <p>dump() in a terminal instead of the page, with the request or command each dump came from. Replaces beyondcode/laravel-dump-server.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Dump Server"><code>composer require --dev ruvelo/laravel-dump-server</code></pre><button type="button" class="copy" hidden data-copy="composer require --dev ruvelo/laravel-dump-server" aria-label="Copy the install command for Laravel Dump Server">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-dump-server#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-dump-server">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-dump-server">Packagist</a></div>
                     </div>
                 </article>
-            </div>
+                <article class="pkg" id="pkg-laravel-query-cache" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-query-cache#readme" aria-label="Laravel Query Cache" tabindex="-1"><img src="assets/thumbs/laravel-query-cache.webp" width="352" height="220" alt="A query read from the database, then from the cache" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-query-cache">Laravel Query Cache</a> <span class="version" data-repo="laravel-query-cache">v1.0.0</span></h4>
+                        <p>Cache Eloquent query results, flushed when models change, mass updates and whereHas() included. Replaces rennokki/laravel-eloquent-query-cache.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Query Cache"><code>composer require ruvelo/laravel-query-cache</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-query-cache" aria-label="Copy the install command for Laravel Query Cache">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-query-cache#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-query-cache">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-query-cache">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-imagecache" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-imagecache#readme" aria-label="Laravel Image Cache" tabindex="-1"><img src="assets/thumbs/laravel-imagecache.webp" width="352" height="220" alt="One photo at the large, medium and small sizes, made once and then cached" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-imagecache">Laravel Image Cache</a> <span class="version" data-repo="laravel-imagecache">v1.1.0</span></h4>
+                        <p>Thumbnails on the fly from a URL like /imagecache/small/photo.jpg, made once and cached. On Intervention Image 2, 3 or 4. Replaces intervention/imagecache.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Image Cache"><code>composer require ruvelo/laravel-imagecache</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-imagecache" aria-label="Copy the install command for Laravel Image Cache">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-imagecache#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-imagecache">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-imagecache">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-pivot-events" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-pivot-events#readme" aria-label="Laravel Pivot Events" tabindex="-1"><img src="assets/thumbs/laravel-pivot-events.webp" width="352" height="220" alt="The events one sync() call fires" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-pivot-events">Laravel Pivot Events</a> <span class="version" data-repo="laravel-pivot-events">v1.0.0</span></h4>
+                        <p>Events for attach(), detach(), sync() and updateExistingPivot(), with the ids Laravel actually writes. Replaces fico7489/laravel-pivot.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Pivot Events"><code>composer require ruvelo/laravel-pivot-events</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-pivot-events" aria-label="Copy the install command for Laravel Pivot Events">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-pivot-events#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-pivot-events">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-pivot-events">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-generators" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-generators#readme" aria-label="Laravel Generators" tabindex="-1"><img src="assets/thumbs/laravel-generators.webp" width="352" height="220" alt="A make:migration:schema command and the columns it writes" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-generators">Laravel Generators</a> <span class="version" data-repo="laravel-generators">v1.0.0</span></h4>
+                        <p>make:migration:schema and make:migration:pivot: write the columns in the command, get a migration that runs and rolls back. Replaces laracasts/generators.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Generators"><code>composer require --dev ruvelo/laravel-generators</code></pre><button type="button" class="copy" hidden data-copy="composer require --dev ruvelo/laravel-generators" aria-label="Copy the install command for Laravel Generators">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-generators#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-generators">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-generators">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-model" data-platform="laravel">
+                    <a class="thumb" href="https://github.com/Ruvelo/laravel-model#readme" aria-label="Laravel Model" tabindex="-1"><img src="assets/thumbs/laravel-model.webp" width="352" height="220" alt="A model filled from an API response, with its accessor, date and enum casts and a hidden attribute" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-model">Laravel Model</a> <span class="version" data-repo="laravel-model">v1.0.0</span></h4>
+                        <p>Eloquent-style models with no database, for data from APIs, webhooks and forms: casts, accessors, hidden and fillable attributes, JSON. Replaces jenssegers/model.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Model"><code>composer require ruvelo/laravel-model</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-model" aria-label="Copy the install command for Laravel Model">Copy</button></div>
+                        
+                        <div class="links"><a href="https://github.com/Ruvelo/laravel-model#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-model">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-model">Packagist</a></div>
+                    </div>
+                </article>
+                </div>
+            </section>
             <section class="family" id="laravel" aria-labelledby="laravel-title">
                 <h3 id="laravel-title">Features for your app</h3>
-                <p class="family-intro">The parts most apps end up building: a wiki, comments, a help centre, feedback, translations, sessions, consent and more.</p>
+                <p class="family-intro">The parts most apps end up building: a wiki, comments, security alerts, a help centre, feedback, translations, sessions and more.</p>
                 <div class="packages">
                 <article class="pkg" id="pkg-laravel-wiki" data-platform="laravel">
                     <a class="thumb" href="https://ruvelo.github.io/laravel-wiki/" aria-label="Laravel Wiki: demo" tabindex="-1"><img src="assets/thumbs/laravel-wiki.webp" width="352" height="220" alt="A wiki page" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
@@ -107,6 +171,28 @@ php artisan migrate</code></pre><button type="button" class="copy" hidden data-c
 php artisan migrate" aria-label="Copy the install command for Laravel Comments">Copy</button></div>
                         <div class="works"><span id="works-laravel-comments">Works with</span><ul aria-labelledby="works-laravel-comments"><li><a href="#pkg-laravel-inbox" title="Replies and @mentions show up in the inbox">Inbox</a></li><li><a href="#pkg-laravel-feedback" title="Powers the threads on feedback requests">Feedback</a></li></ul></div>
                         <div class="links"><a href="https://ruvelo.github.io/laravel-comments/">Demo</a><a href="https://github.com/Ruvelo/laravel-comments#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-comments">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-comments">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-laravel-security-alerts" data-platform="laravel">
+                    <a class="thumb" href="https://ruvelo.github.io/laravel-security-alerts/" aria-label="Laravel Security Alerts: demo" tabindex="-1"><img src="assets/thumbs/laravel-security-alerts.webp" width="352" height="220" loading="lazy" alt="A vulnerability report with an exploited Livewire flaw first"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/laravel-security-alerts">Laravel Security Alerts</a> <span class="version" data-repo="laravel-security-alerts">v2.2.0</span></h4>
+                        <p>Know when a dependency turns dangerous: a daily check of the Composer and npm versions your app runs, exploited flaws first.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Security Alerts"><code>composer require ruvelo/laravel-security-alerts
+php artisan migrate</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-security-alerts
+php artisan migrate" aria-label="Copy the install command for Laravel Security Alerts">Copy</button></div>
+                        <div class="works"><span id="works-laravel-security-alerts">Works with</span><ul aria-labelledby="works-laravel-security-alerts"><li><a href="#pkg-filament-security-alerts" title="Show the alerts in your Filament panel">Filament</a></li><li><a href="platforms/#pkg-statamic-security-alerts" title="Show the alerts in the Statamic Control Panel">Statamic</a></li><li><a href="#pkg-security-advisories" title="Built on the shared Security Advisories core">Security Advisories</a></li></ul></div>
+                        <div class="links"><a href="https://ruvelo.github.io/laravel-security-alerts/">Demo</a><a href="https://github.com/Ruvelo/laravel-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-security-alerts">Packagist</a></div>
+                    </div>
+                </article>
+                <article class="pkg" id="pkg-security-advisories" data-platform="php">
+                    <span class="thumb thumb--soon" aria-hidden="true"><code>{ }</code></span>
+                    <div class="info">
+                        <h4><a href="https://github.com/Ruvelo/security-advisories">Security Advisories</a> <span class="version" data-repo="security-advisories">v1.3.0</span></h4>
+                        <p>The core behind every Ruvelo security alerts package: reads lockfiles, asks Packagist and OSV what’s vulnerable, and marks what CISA says is exploited.</p>
+                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Security Advisories"><code>composer require ruvelo/security-advisories</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/security-advisories" aria-label="Copy the install command for Security Advisories">Copy</button></div>
+                        <div class="works"><span id="works-security-advisories">Works with</span><ul aria-labelledby="works-security-advisories"><li><a href="#pkg-laravel-security-alerts" title="Powers the alerts for Laravel, Symfony, Magento, PrestaShop, Shopware and Craft">Every security alerts package</a></li></ul></div>
+                        <div class="links"><a href="https://github.com/Ruvelo/security-advisories#readme">Docs</a><a href="https://github.com/Ruvelo/security-advisories">GitHub</a><a href="https://packagist.org/packages/ruvelo/security-advisories">Packagist</a></div>
                     </div>
                 </article>
                 <article class="pkg" id="pkg-laravel-help-center" data-platform="laravel">
@@ -229,92 +315,6 @@ php artisan migrate</code></pre><button type="button" class="copy" hidden data-c
 php artisan migrate" aria-label="Copy the install command for Filament Security Alerts">Copy</button></div>
                         <div class="works"><span id="works-filament-security-alerts">Works with</span><ul aria-labelledby="works-filament-security-alerts"><li><a href="#pkg-laravel-security-alerts" title="Built on Laravel Security Alerts">Laravel Security Alerts</a></li></ul></div>
                         <div class="links"><a href="https://ruvelo.github.io/filament-security-alerts/">Demo</a><a href="https://github.com/Ruvelo/filament-security-alerts#readme">Docs</a><a href="https://github.com/Ruvelo/filament-security-alerts">GitHub</a><a href="https://packagist.org/packages/ruvelo/filament-security-alerts">Packagist</a></div>
-                    </div>
-                </article>
-                </div>
-            </section>
-            <section class="family" id="laravel-dev" aria-labelledby="laravel-dev-title">
-                <h3 id="laravel-dev-title">Developer tools</h3>
-                <p class="family-intro">Libraries for your code, several carrying on a popular package that stopped being maintained.</p>
-                <div class="packages">
-                <article class="pkg" id="pkg-security-advisories" data-platform="php">
-                    <span class="thumb thumb--soon" aria-hidden="true"><code>{ }</code></span>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/security-advisories">Security Advisories</a> <span class="version" data-repo="security-advisories">v1.3.0</span></h4>
-                        <p>The core behind every Ruvelo security alerts package: reads lockfiles, asks Packagist and OSV what’s vulnerable, and marks what CISA says is exploited.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Security Advisories"><code>composer require ruvelo/security-advisories</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/security-advisories" aria-label="Copy the install command for Security Advisories">Copy</button></div>
-                        <div class="works"><span id="works-security-advisories">Works with</span><ul aria-labelledby="works-security-advisories"><li><a href="#pkg-laravel-security-alerts" title="Powers the alerts for Laravel, Symfony, Magento, PrestaShop, Shopware and Craft">Every security alerts package</a></li></ul></div>
-                        <div class="links"><a href="https://github.com/Ruvelo/security-advisories#readme">Docs</a><a href="https://github.com/Ruvelo/security-advisories">GitHub</a><a href="https://packagist.org/packages/ruvelo/security-advisories">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg" id="pkg-laravel-imagecache" data-platform="laravel">
-                    <a class="thumb" href="https://github.com/Ruvelo/laravel-imagecache#readme" aria-label="Laravel Image Cache" tabindex="-1"><img src="assets/thumbs/laravel-imagecache.webp" width="352" height="220" alt="One photo at the large, medium and small sizes, made once and then cached" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-imagecache">Laravel Image Cache</a> <span class="version" data-repo="laravel-imagecache">v1.1.0</span></h4>
-                        <p>Thumbnails on the fly from a URL like /imagecache/small/photo.jpg, made once and cached. On Intervention Image 2, 3 or 4. Replaces intervention/imagecache.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Image Cache"><code>composer require ruvelo/laravel-imagecache</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-imagecache" aria-label="Copy the install command for Laravel Image Cache">Copy</button></div>
-                        
-                        <div class="links"><a href="https://github.com/Ruvelo/laravel-imagecache#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-imagecache">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-imagecache">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg" id="pkg-laravel-query-cache" data-platform="laravel">
-                    <a class="thumb" href="https://github.com/Ruvelo/laravel-query-cache#readme" aria-label="Laravel Query Cache" tabindex="-1"><img src="assets/thumbs/laravel-query-cache.webp" width="352" height="220" alt="A query read from the database, then from the cache" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-query-cache">Laravel Query Cache</a> <span class="version" data-repo="laravel-query-cache">v1.0.0</span></h4>
-                        <p>Cache Eloquent query results, flushed when models change, mass updates and whereHas() included. Replaces rennokki/laravel-eloquent-query-cache.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Query Cache"><code>composer require ruvelo/laravel-query-cache</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-query-cache" aria-label="Copy the install command for Laravel Query Cache">Copy</button></div>
-                        
-                        <div class="links"><a href="https://github.com/Ruvelo/laravel-query-cache#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-query-cache">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-query-cache">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg" id="pkg-laravel-pivot-events" data-platform="laravel">
-                    <a class="thumb" href="https://github.com/Ruvelo/laravel-pivot-events#readme" aria-label="Laravel Pivot Events" tabindex="-1"><img src="assets/thumbs/laravel-pivot-events.webp" width="352" height="220" alt="The events one sync() call fires" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-pivot-events">Laravel Pivot Events</a> <span class="version" data-repo="laravel-pivot-events">v1.0.0</span></h4>
-                        <p>Events for attach(), detach(), sync() and updateExistingPivot(), with the ids Laravel actually writes. Replaces fico7489/laravel-pivot.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Pivot Events"><code>composer require ruvelo/laravel-pivot-events</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-pivot-events" aria-label="Copy the install command for Laravel Pivot Events">Copy</button></div>
-                        
-                        <div class="links"><a href="https://github.com/Ruvelo/laravel-pivot-events#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-pivot-events">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-pivot-events">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg" id="pkg-laravel-generators" data-platform="laravel">
-                    <a class="thumb" href="https://github.com/Ruvelo/laravel-generators#readme" aria-label="Laravel Generators" tabindex="-1"><img src="assets/thumbs/laravel-generators.webp" width="352" height="220" alt="A make:migration:schema command and the columns it writes" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-generators">Laravel Generators</a> <span class="version" data-repo="laravel-generators">v1.0.0</span></h4>
-                        <p>make:migration:schema and make:migration:pivot: write the columns in the command, get a migration that runs and rolls back. Replaces laracasts/generators.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Generators"><code>composer require --dev ruvelo/laravel-generators</code></pre><button type="button" class="copy" hidden data-copy="composer require --dev ruvelo/laravel-generators" aria-label="Copy the install command for Laravel Generators">Copy</button></div>
-                        
-                        <div class="links"><a href="https://github.com/Ruvelo/laravel-generators#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-generators">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-generators">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg" id="pkg-laravel-model" data-platform="laravel">
-                    <a class="thumb" href="https://github.com/Ruvelo/laravel-model#readme" aria-label="Laravel Model" tabindex="-1"><img src="assets/thumbs/laravel-model.webp" width="352" height="220" alt="A model filled from an API response, with its accessor, date and enum casts and a hidden attribute" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-model">Laravel Model</a> <span class="version" data-repo="laravel-model">v1.0.0</span></h4>
-                        <p>Eloquent-style models with no database, for data from APIs, webhooks and forms: casts, accessors, hidden and fillable attributes, JSON. Replaces jenssegers/model.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Model"><code>composer require ruvelo/laravel-model</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-model" aria-label="Copy the install command for Laravel Model">Copy</button></div>
-                        
-                        <div class="links"><a href="https://github.com/Ruvelo/laravel-model#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-model">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-model">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg" id="pkg-laravel-qrcode" data-platform="laravel">
-                    <a class="thumb" href="https://github.com/Ruvelo/laravel-qrcode#readme" aria-label="Laravel QR Code" tabindex="-1"><img src="assets/thumbs/laravel-qrcode.webp" width="352" height="220" alt="A QR code and the line of PHP that made it" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-qrcode">Laravel QR Code</a> <span class="version" data-repo="laravel-qrcode">v1.0.0</span></h4>
-                        <p>QR codes in one line, PNG without Imagick, on bacon-qr-code 3 so it installs next to Fortify and Jetstream. Replaces simplesoftwareio/simple-qrcode.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel QR Code"><code>composer require ruvelo/laravel-qrcode</code></pre><button type="button" class="copy" hidden data-copy="composer require ruvelo/laravel-qrcode" aria-label="Copy the install command for Laravel QR Code">Copy</button></div>
-                        
-                        <div class="links"><a href="https://github.com/Ruvelo/laravel-qrcode#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-qrcode">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-qrcode">Packagist</a></div>
-                    </div>
-                </article>
-                <article class="pkg" id="pkg-laravel-dump-server" data-platform="laravel">
-                    <a class="thumb" href="https://github.com/Ruvelo/laravel-dump-server#readme" aria-label="Laravel Dump Server" tabindex="-1"><img src="assets/thumbs/laravel-dump-server.webp" width="352" height="220" alt="A terminal showing a dump with the request and line it came from" loading="lazy"><span class="pf pf--laravel" title="For Laravel"><svg role="img" aria-label="Laravel"><use href="#pf-laravel"/></svg></span></a>
-                    <div class="info">
-                        <h4><a href="https://github.com/Ruvelo/laravel-dump-server">Laravel Dump Server</a> <span class="version" data-repo="laravel-dump-server">v1.0.0</span></h4>
-                        <p>dump() in a terminal instead of the page, with the request or command each dump came from. Replaces beyondcode/laravel-dump-server.</p>
-                        <div class="install"><pre tabindex="0" role="region" aria-label="Install Laravel Dump Server"><code>composer require --dev ruvelo/laravel-dump-server</code></pre><button type="button" class="copy" hidden data-copy="composer require --dev ruvelo/laravel-dump-server" aria-label="Copy the install command for Laravel Dump Server">Copy</button></div>
-                        
-                        <div class="links"><a href="https://github.com/Ruvelo/laravel-dump-server#readme">Docs</a><a href="https://github.com/Ruvelo/laravel-dump-server">GitHub</a><a href="https://packagist.org/packages/ruvelo/laravel-dump-server">Packagist</a></div>
                     </div>
                 </article>
                 </div>
