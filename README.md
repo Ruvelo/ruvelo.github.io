@@ -2,11 +2,21 @@
 
 The Ruvelo homepage: https://ruvelo.github.io/
 
-A single static page (`index.html`) with the brand assets in `assets/`, copied from [Ruvelo/.github](https://github.com/Ruvelo/.github/tree/main/brand). No build step: open the file in a browser.
+Two static pages with the brand assets in `assets/`, copied from [Ruvelo/.github](https://github.com/Ruvelo/.github/tree/main/brand), and one stylesheet, `assets/site.css`. No build step: open the files in a browser.
 
 ## The catalogue
 
-The page opens with two rows of links: **by platform** (Laravel, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft CMS, Statamic, each with its count, linking to its first card) and **by kind**. Every package has a card in one of five families, in this order: **Security alerts** (`#security`, one per platform), **WordPress plugins** (`#wordpress`), **Laravel features** (`#laravel`, features for an app), **Filament** (`#filament`) and **Laravel developer tools** (`#laravel-dev`, libraries that carry on a popular package). Keep the counts in both rows and in the intro in step with the cards. Each card links from `#pkg-<repo>` and holds:
+**Laravel comes first.** The homepage (`index.html`) holds the Laravel and Filament packages, plus Security Advisories, the PHP core under every alerts package, in order of Packagist downloads over the last month:
+
+- **Most used** (`#popular`): the packages people install (40+ downloads a month when the page was last ordered: Device, Inbox, Security Advisories, Wiki, Comments, Errors, Laravel Security Alerts);
+- **More for Laravel** (`#more`): the rest, still by downloads, ties in their old order;
+- then a **Not on Laravel?** panel linking to the other page.
+
+**Other platforms** (`platforms/index.html`) holds the rest: **Security alerts** (`#security`, WordPress, Symfony, Magento, PrestaShop, Shopware, Craft CMS, Statamic) and **WordPress plugins** (`#wordpress`), with a by-platform row. Old homepage links (`#wordpress`, `#security`, `#magento`, `#pkg-wp-…`) are sent there by the homepage's script.
+
+Re-order the homepage when downloads shift (`https://packagist.org/packages/ruvelo/<repo>.json`, `downloads.monthly`). Download counts are deliberately not shown. Keep the counts in the intros and the platform chips in step with the cards.
+
+Each card links from `#pkg-<repo>` and holds:
 
 - the name and version (`data-repo` fetches the latest release tag; the version in the HTML is the fallback),
 - a one-line pitch, taken from the package README's opening line,
@@ -15,10 +25,10 @@ The page opens with two rows of links: **by platform** (Laravel, WordPress, Symf
 - "Also for" badges linking to the same package on another platform (Feedback, Inbox and Help Center exist for Laravel and WordPress),
 - links: demo (or WordPress Playground), docs, GitHub, Packagist when the package is on Packagist, and the release zip for WordPress plugins.
 
-`data-platform` (`laravel`, `wordpress`, `magento`, `prestashop`, `shopware`, `craft`, `statamic`, `symfony`) picks the logo badge on the thumbnail, from the page's inline sprite (Simple Icons, CC0). Thumbnails are 352×220 WebP files in `assets/thumbs/<repo>.webp`.
+A badge pointing at a card on the other page links there (`platforms/#pkg-…` from the homepage, `../#pkg-…` from the other page). `data-platform` (`laravel`, `php`, `wordpress`, `magento`, `prestashop`, `shopware`, `craft`, `statamic`, `symfony`) picks the logo badge on the thumbnail, from each page's inline sprite (Simple Icons, CC0). Thumbnails are 352×220 WebP files in `assets/thumbs/<repo>.webp`.
 
-When a package ships, add its card to its family, and a line to **Better together** (`#together`) if it integrates with another package. Download counts are deliberately not shown.
+When a package ships, add its card to its page, and a line to **Better together** (`#together`) if it integrates with another package.
 
 ## Checking it
 
-Before pushing: the page must parse as valid HTML (the [Nu validator](https://validator.w3.org/nu/) reports no errors), every `#` link must point to an id on the page, every local file must exist, and every external link must answer 200.
+Before pushing: the page must parse as valid HTML (the [Nu validator](https://validator.w3.org/nu/) reports no errors), every `#` link must point to an id on its page, every local file must exist, and every external link must answer 200.
