@@ -120,6 +120,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .principles li { border-top: 1px solid var(--line); padding-top: 1.25rem; }
 .principles b { display: block; font-weight: 600; margin-bottom: .4rem; }
 .principles span { color: var(--text-2); font-size: .9375rem; }
+.principles--five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
 
 
 .foot-band { flex: 1; background: var(--subtle); }
@@ -130,7 +131,7 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     .packages, .together { grid-template-columns: minmax(0, 1fr); }
     .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 40rem) { .top nav { gap: 1.1rem; } .top nav a[href="#together"], .top nav a[href="#how"] { display: none; } }
+@media (max-width: 40rem) { .top nav { gap: 1.1rem; } .top nav a[href="#five"], .top nav a[href="../#five"], .top nav a[href="#how"] { display: none; } }
 @media (max-width: 30rem) {
     .principles { grid-template-columns: minmax(0, 1fr); }
     .thumb { width: 4.25rem; }

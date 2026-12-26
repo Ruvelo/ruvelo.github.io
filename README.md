@@ -23,7 +23,7 @@ Each card links from `#pkg-<repo>` and holds:
 
 A badge pointing at a card on the other page links there (`platforms/#pkg-…` from the homepage, `../#pkg-…` from the other page). `data-platform` (`laravel`, `php`, `wordpress`, `magento`, `prestashop`, `shopware`, `craft`, `statamic`, `symfony`) picks the logo badge on the thumbnail, from each page's inline sprite (Simple Icons, CC0). Thumbnails are 352×220 WebP files in `assets/thumbs/<repo>.webp`.
 
-When a package ships, add its card to its page, and a line to **Better together** (`#together`) if it integrates with another package.
+When a package ships, add its card to its page. The homepage ends with **The Ruvelo Five** (`#five`): Compact, Correct, Clear, Complete, Customisable, what every package is built to. The other platforms page keeps its **Better together** list (`#together`): add a line there when a package integrates with another.
 
 ## Checking it
 
