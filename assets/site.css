@@ -120,7 +120,6 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
 .principles li { border-top: 1px solid var(--line); padding-top: 1.25rem; }
 .principles b { display: block; font-weight: 600; margin-bottom: .4rem; }
 .principles span { color: var(--text-2); font-size: .9375rem; }
-.principles--five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
 
 
 .foot-band { flex: 1; background: var(--subtle); }
@@ -136,6 +135,27 @@ body { min-height: 100vh; display: flex; flex-direction: column; }
     .principles { grid-template-columns: minmax(0, 1fr); }
     .thumb { width: 4.25rem; }
     .pkg { gap: .7rem; padding: .8rem; }
+}
+
+/* Homepage: The Ruvelo Five, one band */
+.five { display: flex; align-items: center; gap: 1.25rem 2.5rem; padding: 1.4rem 1.75rem; border: 1px solid var(--line); border-radius: 16px;
+    background: linear-gradient(120deg, var(--accent-soft), var(--bg) 55%, color-mix(in srgb, var(--lilac) 10%, var(--bg))); }
+.five-head { flex: none; }
+.five-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -.01em; }
+.five-head p { margin: .15rem 0 0; color: var(--text-3); font-size: .875rem; }
+.five-list { flex: 1; display: flex; justify-content: space-between; gap: .75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.five-list li { display: flex; flex-direction: column; min-width: 0; padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.five-list b { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.five-c { color: var(--accent); font-weight: 700; }
+.five-list small { color: var(--text-3); font-size: .8125rem; white-space: nowrap; }
+@media (max-width: 64rem) {
+    .five { flex-direction: column; align-items: flex-start; }
+    .five-list { width: 100%; }
+    .five-list li:first-child { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 40rem) {
+    .five-list { flex-wrap: wrap; justify-content: flex-start; }
+    .five-list li { flex: 1 1 40%; padding-left: 0; border-left: 0; }
 }
 
 /* Homepage: the hero, the four flagships, the way to other platforms */
